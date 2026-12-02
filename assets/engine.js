@@ -4,7 +4,7 @@
   const stage = document.getElementById('stage'), toc = document.getElementById('toc');
   let cur = 0, step = 0, inst = null, lock = false;
   const OFF = PAGES[0] && PAGES[0].cover ? 0 : 1;   // 有封面时，封面算第 00 页
-  const no = (part) => String(PARTS.indexOf(part) + 1).padStart(2, '0');
+  const no = (part) => String(PARTS.indexOf(part)).padStart(2, '0');
   const STAR = '<svg viewBox="0 0 46 46"><path fill="currentColor" d="M23 0C24.6 13.8 32.2 21.4 46 23C32.2 24.6 24.6 32.2 23 46C21.4 32.2 13.8 24.6 0 23C13.8 21.4 21.4 13.8 23 0Z"/></svg>';
   function fit() {
     const s = Math.min(main.clientWidth / 1600, main.clientHeight / 900);
