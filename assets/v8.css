@@ -1,0 +1,50 @@
+/* v8：AI 字体、什么是 AI 两页、说话的人 */
+.axv .eq .ai{font-family:"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:900;font-size:176px;letter-spacing:-.02em;padding:6px 44px 10px;line-height:1}
+
+/* ---------- 什么是 AI ①：人写规则 ---------- */
+.ru8{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:70px;height:100%;align-items:center}
+.ru8 .book{position:relative;background:linear-gradient(170deg,#f3ecdc,#e3d8c1);color:var(--graphite);border-radius:6px;padding:30px 40px 28px;box-shadow:0 20px 40px rgba(0,0,0,.55);transform:rotate(-1.2deg)}
+.ru8 .bh{font-size:34px;font-weight:900;margin-bottom:16px}.ru8 .bh small{font-size:20px;font-weight:500;color:#7a6e5c}
+.ru8 .rl{display:grid;grid-template-columns:44px 1fr 56px 56px;align-items:center;font-family:var(--hand);font-size:36px;padding:8px 0;border-bottom:1.5px dashed rgba(43,38,32,.25)}
+.ru8 .rl .n{font-family:var(--num);font-size:24px;color:#b08a2a}
+.ru8 .rl b{font-family:var(--zh);font-size:34px;text-align:center;opacity:0;transform:scale(.4);transition:.35s cubic-bezier(.3,1.6,.5,1)}
+.ru8 .rl b{color:#2f9a52}.ru8 .rl b.no{color:var(--red)}
+.ru8.t1 .rl .c1{opacity:1;transform:none}
+.ru8.t2 .rl .c2{opacity:1;transform:none}
+.ru8.t2 .rl .c2.no{transform:scale(1.3)}
+.ru8 .end{font-family:var(--hand);font-size:34px;margin-top:16px}.ru8 .end b{color:#b08a2a}
+.ru8 .tests{position:relative;height:430px}
+.ru8 .tc{position:absolute;top:0;width:300px}
+.ru8 .tc:nth-child(1){left:0}.ru8 .tc:nth-child(2){left:290px;top:30px}
+.ru8 .tc .pola{--cps:24px}
+.ru8 .stp{position:absolute;left:50%;top:44%;translate:-50% -50%;rotate:-10deg;font-size:40px;font-weight:900;border:5px solid;border-radius:12px;padding:4px 16px;white-space:nowrap;background:rgba(14,11,8,.55)}
+.ru8 .stp.ok{color:#5fd07a}.ru8 .stp.no{color:var(--red)}
+.ru8.t2 .tc:nth-child(1){opacity:.35}
+.ru8 .why{position:absolute;right:0;bottom:6px;font-size:28px;font-weight:800;color:#14100a;background:var(--acc);padding:10px 26px;border-radius:12px}
+
+/* ---------- 什么是 AI ②：看例子自己学 ---------- */
+.la8{position:relative;display:grid;grid-template-columns:620px 1fr 330px;gap:30px;height:100%;align-items:center;padding-bottom:84px}
+.la8 .cwall{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;position:relative}
+.la8 .cwall i{aspect-ratio:1;background:center/cover;border-radius:6px;animation:pop .5s both;animation-delay:var(--d)}
+.la8 .cwall .lb{grid-column:1/-1;font-size:22px;color:var(--mute);margin-top:10px}
+.la8 .mid{display:flex;align-items:center;justify-content:center;gap:14px}
+.la8 .mid .ar{font-size:44px;color:var(--acc)}
+.la8 .mid .ai{font-family:"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:900;font-size:54px;background:var(--acc);color:#14100a;border-radius:16px;padding:4px 20px}
+.la8 .mid .tx{font-size:22px;line-height:1.4;color:var(--ink)}
+.la8 .test{position:relative;width:300px}
+.la8 .test .pola{--cps:24px}
+.la8 .stp{position:absolute;left:50%;top:44%;translate:-50% -50%;rotate:-10deg;font-size:44px;font-weight:900;border:5px solid;border-radius:12px;padding:4px 18px;white-space:nowrap;color:#5fd07a;background:rgba(14,11,8,.55)}
+.la8 .nt{font-family:var(--hand);font-size:28px;color:#5fd07a;text-align:center;margin-top:14px}
+.la8 .def{position:absolute;left:50%;bottom:0;translate:-50% 0;font-size:34px;font-weight:800;color:#14100a;background:var(--acc);padding:12px 40px;border-radius:14px;white-space:nowrap}
+.la8 .def.r{translate:-50% 14px}.la8 .def.r.on{translate:-50% 0}
+
+/* ---------- 一个人说一句话 ---------- */
+.talk8{position:relative;background:radial-gradient(90% 90% at 30% 100%,#2a2217,#120f0c)}
+.talk8 .pp{position:absolute;left:6%;bottom:0;width:46%}
+.talk8 .mouth{transform-box:fill-box;transform-origin:center}
+.talk8.talking .mouth{animation:talk .22s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1.15)}}
+.talk8 .waves{opacity:0}.talk8.talking .waves{opacity:1;animation:wv .6s ease-in-out infinite alternate}
+@keyframes wv{from{opacity:.25}to{opacity:1}}
+.talk8 .bub{position:absolute;right:5%;top:9%;width:58%;min-height:44%;background:#efe7d6;color:var(--graphite);border-radius:22px;padding:18px 22px;font-family:var(--hand);font-size:27px;line-height:1.45;box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.talk8 .bub i{position:absolute;left:-16px;bottom:26px;border:12px solid transparent;border-right:20px solid #efe7d6;border-left:0}

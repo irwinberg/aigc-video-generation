@@ -1,0 +1,36 @@
+/* 三个案例：下载 / 复制 */
+.kt12{height:100%;display:flex;flex-direction:column;gap:22px}
+.kt-tabs{display:flex;gap:12px;flex:none}
+.kt-tabs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;border:1px solid var(--line);font-size:21px;font-weight:700;color:var(--mute);transition:background .2s,color .2s,border-color .2s}
+.kt-tabs button b{font-weight:900;color:var(--acc)}
+.kt-tabs button:hover{color:var(--ink);border-color:rgba(243,234,216,.35)}
+.kt-tabs button.on{background:var(--acc);border-color:var(--acc);color:#14100a}
+.kt-tabs button.on b{color:#14100a}
+.kt-body{flex:1;min-height:0;overflow:auto;padding-right:10px;scrollbar-width:thin;scrollbar-color:rgba(243,234,216,.25) transparent}
+.kt-body section{margin-bottom:28px}
+.kt-body h3{font-size:23px;font-weight:800;margin:0 0 14px;display:flex;align-items:baseline;gap:14px}
+.kt-body h3 small{font-size:16px;font-weight:500;color:var(--dim)}
+.kt-desc{font-size:22px;line-height:1.5;color:var(--mute);margin:0 0 20px}
+.kt-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.kt-imgs figure{margin:0;background:var(--panel);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.kt-imgs img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#0a0807}
+.kt-imgs figcaption{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.kt-imgs figcaption span{flex:1;min-width:0;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt12 .dl{flex:none;font-size:15px;font-weight:800;color:#14100a !important;background:var(--acc);border-radius:999px;padding:6px 16px;text-decoration:none}
+.kt12 .dl:hover{filter:brightness(1.08)}
+.kt-txt{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.kt-txt .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.kt-txt .hd b{font-size:19px}
+.kt-txt .cp{all:unset;cursor:pointer;flex:none;font-size:16px;font-weight:800;color:#14100a;background:var(--acc);border-radius:999px;padding:7px 20px}
+.kt-txt .cp.ok{background:#3aa35a;color:#fff}
+.kt-txt pre{margin:0;padding:14px 18px 18px;font-family:var(--zh);font-size:18px;line-height:1.75;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.kt-file{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.kt-file i{font-style:normal;font-family:var(--num);font-size:15px;color:var(--acc);border:1.5px solid var(--acc);border-radius:6px;padding:2px 8px;min-width:46px;text-align:center}
+.kt-file span{flex:1;min-width:0;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kt-file small{color:var(--dim);font-size:15px}
+.kt-none{height:100%;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;font-size:30px;font-weight:800;color:var(--mute)}
+.kt-none small{font-size:18px;font-weight:500;color:var(--dim)}
+/* 画廊右上角：去下一页 */
+.g10r2{display:flex;gap:12px;align-items:center}
+.g10back.g10nx{color:#14100a !important;background:var(--acc,#FFC200);border-color:var(--acc,#FFC200)}
+.g10back.g10nx:hover{filter:brightness(1.06)}

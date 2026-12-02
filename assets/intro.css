@@ -1,0 +1,52 @@
+/* 00 讲师介绍 */
+.in12{position:absolute;inset:0;overflow:hidden;background:radial-gradient(70% 90% at 26% 52%,#141010 0%,#090706 72%,#060504 100%)}
+.in12 .ph{position:absolute;left:70px;bottom:0;width:660px;height:880px;background:center bottom/cover no-repeat;
+  -webkit-mask-image:linear-gradient(to right,#000 60%,transparent 99%),linear-gradient(to top,transparent 0,#000 16%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,#000 60%,transparent 99%),linear-gradient(to top,transparent 0,#000 16%);mask-composite:intersect;
+  animation:in12ph 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in12ph{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.in12 .tx{position:absolute;left:770px;right:360px;top:118px}
+.in12 .a{animation:in12a .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--d,0s))}
+@keyframes in12a{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.in12 .k{font-family:var(--mono);font-size:15px;letter-spacing:.42em;color:rgba(255,194,0,.85)}
+.in12 h1{margin:14px 0 30px;font-size:108px;font-weight:800;line-height:1;letter-spacing:.08em;color:var(--ink)}
+.in12 .past{display:flex;flex-direction:column;gap:10px;padding:20px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.in12 .past .lb{font-size:16px;letter-spacing:.3em;color:var(--dim);margin-bottom:2px}
+.in12 .past div{font-size:29px;font-weight:600;color:var(--ink);white-space:nowrap}
+.in12 .past b{color:var(--acc);font-weight:800;margin-right:16px}
+.in12 .now{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+.in12 .now div{display:flex;align-items:center;gap:16px;font-size:27px;color:var(--ink);white-space:nowrap}
+.in12 .now div::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc);flex:none}
+.in12 .so{margin-top:34px;display:flex;gap:14px;flex-wrap:nowrap}
+.in12 .so span{display:flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:20px;font-weight:600;white-space:nowrap}
+.in12 .so img{width:36px;height:36px;border-radius:9px;display:block}
+.in12 .so small{font-size:15px;font-weight:500;color:var(--dim)}
+.in12 .qr{position:absolute;right:96px;top:300px;width:220px;padding:16px 16px 14px;background:#f6f1e6;border-radius:18px;text-align:center;color:#1a1612;box-shadow:0 24px 46px rgba(0,0,0,.55)}
+.in12 .qr img{display:block;width:188px;height:188px;object-fit:contain}
+.in12 .qr .q0{width:188px;height:188px;border:2px dashed #b9ad97;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1.5;color:#8a7d66}
+.in12 .qr .t{font-size:19px;font-weight:800;margin-top:12px;letter-spacing:.08em}
+/* 照片四边都淡出，背景压到接近纯黑，看不出照片的方框 */
+.in12{background:radial-gradient(55% 75% at 74% 45%,#14100c 0%,#070505 62%,#020202 100%)}
+.in12 .ph{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 58%,transparent 97%),linear-gradient(to bottom,transparent 0,#000 12%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 58%,transparent 97%),linear-gradient(to bottom,transparent 0,#000 12%,#000 82%,transparent 100%);mask-composite:intersect}
+#main:has(.in12){background:#020202}
+
+/* 第 20 轮：名字下面一块大标签「AI 产品经理主讲老师」；二维码平时只是个小图标，鼠标移上去（或点一下）才出完整的 */
+.in12 .tx{top:96px}
+.in12 h1{margin:0 0 22px}
+.in12 .bd{display:inline-flex;align-items:center;height:66px;padding:0 30px;border-radius:999px;background:var(--acc);color:#14100a;font-size:38px;font-weight:900;letter-spacing:.04em;white-space:nowrap;box-shadow:0 14px 30px rgba(255,194,0,.18);margin-bottom:28px}
+.in12 .past{padding:18px 0 20px;gap:8px}
+.in12 .past div{font-size:27px}
+.in12 .now{margin-top:20px;gap:10px}
+.in12 .now div{font-size:26px}
+.in12 .so{margin-top:26px;position:relative}
+.in12 .qb{position:relative;cursor:pointer;padding:0 20px 0 10px !important}
+.in12 .qb .qi{width:34px;height:34px;border-radius:9px;background:#f6f1e6;color:#14100a;display:flex;align-items:center;justify-content:center}
+.in12 .qb .qi svg{width:24px;height:24px}
+.in12 .qp{position:absolute;left:50%;bottom:calc(100% + 16px);translate:-50% 0;width:250px;padding:16px 16px 14px;background:#f6f1e6;border-radius:18px;text-align:center;color:#1a1612;box-shadow:0 26px 50px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(10px) scale(.96);transform-origin:50% 100%;transition:opacity .25s,transform .25s,visibility 0s .25s;z-index:5;cursor:default}
+.in12 .qp::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-top-color:#f6f1e6;border-bottom:0}
+.in12 .qb:hover .qp,.in12 .qb.on .qp{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+.in12 .qp img{display:block;width:218px;height:218px;object-fit:contain}
+.in12 .qp .q0{width:218px;height:218px;border:2px dashed #b9ad97;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1.5;color:#8a7d66}
+.in12 .qp .t{font-size:19px;font-weight:800;margin-top:12px;letter-spacing:.08em}
+.in12 .tx{right:90px}
+.in12 .so span.qb img{width:218px;height:218px}

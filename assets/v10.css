@@ -1,0 +1,314 @@
+/* v10：第 10 轮修改（封面、金属字、微信气泡、胶卷 v3、一句话页黑底、七步看图、唱片架真 logo、收费截图） */
+
+/* ---------- 00 封面 ---------- */
+#main:has(.cv10){background:#000}
+.cv10{position:absolute;inset:0;background:#000;overflow:hidden}
+.cv10 .zm{position:absolute;inset:0;animation:cv10in 2.6s cubic-bezier(.2,.7,.2,1) both,cv10z 26s ease-in-out 2.6s infinite alternate}
+.cv10 .im{position:absolute;inset:0;background:center/cover no-repeat}
+.cv10 .sw{position:absolute;inset:0;mask:var(--m) center/cover no-repeat;mask-mode:luminance;background:linear-gradient(104deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%) no-repeat;background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen;animation:cv10sw 8s ease-in-out 2.4s infinite}
+@keyframes cv10in{from{opacity:0;transform:scale(1.07);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes cv10z{to{transform:scale(1.035)}}
+@keyframes cv10sw{0%{background-position:130% 0}40%,100%{background-position:-30% 0}}
+.cv10 .dst i{position:absolute;border-radius:50%;background:#fff;opacity:0;animation:cv10d linear infinite}
+@keyframes cv10d{0%{opacity:0;transform:translate(0,0)}25%{opacity:.45}75%{opacity:.3}100%{opacity:0;transform:translate(18px,-130px)}}
+.cv10 .vg{position:absolute;inset:0;background:radial-gradient(80% 75% at 50% 46%,transparent 55%,rgba(0,0,0,.65));pointer-events:none}
+
+/* ---------- AI × 视频：金属字 ---------- */
+.ax10{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:70px}
+.ax10 .cr{position:relative;width:1060px}
+.ax10 .cr::before{content:"";position:absolute;left:-12%;right:-12%;top:-45%;bottom:-60%;background:radial-gradient(50% 50% at 50% 46%,rgba(255,236,200,.085),transparent 72%);pointer-events:none}
+.ax10 .cr .m{position:relative;display:block;width:100%;filter:drop-shadow(0 20px 26px rgba(0,0,0,.65))}
+.ax10 .cr .rf{position:absolute;left:0;top:100%;width:100%;margin-top:-18px;transform:scaleY(-1);opacity:.14;mask:linear-gradient(to top,#000,transparent 42%);pointer-events:none}
+.ax10 .qs{display:flex;gap:26px}
+.ax10 .q{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:800;padding:18px 34px;border:2px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.ax10 .q span{font-family:var(--num);font-weight:400;font-size:26px;color:var(--acc)}
+
+/* ---------- 什么是 AI：一句话 ---------- */
+.wa10{height:100%;display:grid;grid-template-columns:470px 1fr;align-items:center;gap:50px}
+.wa10 .rbw{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.wa10 .rbw img{position:relative;max-height:520px;height:94%;transform:scaleX(-1);filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))}
+.wa10 .rbw .gl{position:absolute;left:12%;right:12%;bottom:-6px;height:70px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.7),transparent 70%)}
+.wa10 .a{font-family:"Songti SC","STSong",serif;font-weight:900;font-size:78px;white-space:nowrap;line-height:1.32;color:var(--ink)}
+.wa10 .a em{font-style:normal;color:var(--acc)}
+.wa10 .nx{margin-top:40px;font-size:26px;color:var(--mute)}
+.wa10 .nx b{color:var(--acc);font-weight:700}
+
+/* ---------- 机器人说一句话：朝右、去掉框、微信绿气泡 ---------- */
+.s3m.tk9{background:none !important;border:0 !important;border-radius:0 !important;overflow:visible !important}
+.tk9 .rb{transform:scaleX(-1);left:-4% !important;bottom:-4% !important;width:46% !important}
+.bub9{right:-6%;top:4%;width:68%;min-height:0;background:#95EC69;color:#111;border-radius:12px;padding:16px 22px;font-family:"PingFang SC","Heiti SC","Microsoft YaHei",sans-serif;font-weight:500;font-size:27px;line-height:1.5;filter:drop-shadow(0 12px 16px rgba(0,0,0,.5)) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.bub9::after{left:-11px;bottom:auto;top:auto;bottom:26px;width:0;height:0;background:none;clip-path:none;border-top:9px solid transparent;border-bottom:9px solid transparent;border-right:12px solid #95EC69}
+
+/* ---------- 第 10 页四件事：胶卷匀速走，拍立得不再糊来糊去 ---------- */
+.p4reel .fs{overflow:hidden}
+.p4reel .fs .fs-in.loop10{height:auto;animation:reel10 18s linear infinite;will-change:transform}
+.p4reel .fs .fs-in.loop10 .fw{flex:none}
+@keyframes reel10{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 4px))}}
+.p4pola img{animation:none !important}
+.p4pola canvas{will-change:opacity}
+.p4c.r{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.8,.2,1);will-change:opacity,translate}
+.p4 .clap.snap .stk.up{animation:clap10 4.2s infinite;will-change:transform}
+@keyframes clap10{0%,52%{transform:rotate(-16deg);animation-timing-function:cubic-bezier(.55,0,1,.6)}62%{transform:rotate(0);animation-timing-function:ease-out}67%{transform:rotate(-3deg);animation-timing-function:ease-in}71%{transform:rotate(0);animation-timing-function:cubic-bezier(.4,0,.2,1)}100%{transform:rotate(-16deg)}}
+
+/* ---------- 四个阶段 v3：胶卷 + 真摄影机 ---------- */
+.cm10{position:relative;height:100%;margin:0 -72px;overflow:hidden}
+.cm10 .belt{position:absolute;left:0;right:0;top:150px;height:300px;background:#141210;box-shadow:0 22px 44px rgba(0,0,0,.6)}
+.cm10 .rail{position:absolute;left:0;top:44px;display:flex;gap:16px;transition:transform 1.4s cubic-bezier(.6,0,.25,1);will-change:transform}
+.cm10 .rail::before,.cm10 .rail::after{content:"";position:absolute;left:-2400px;right:-2400px;height:16px;opacity:.85;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16'%3E%3Crect x='8' y='3' width='14' height='10' rx='2.5' fill='%23ddd3bf'/%3E%3C/svg%3E") repeat-x 0 0/30px 16px}
+.cm10 .rail::before{top:-30px}.cm10 .rail::after{top:226px}
+.cm10 .f10{position:relative;width:300px;height:212px;flex:none;overflow:hidden;background:#000;border-radius:2px;transition:opacity .9s,filter .9s}
+.cm10 .f10.on{opacity:1;filter:none}.cm10 .f10.nb{opacity:.3;filter:grayscale(1)}.cm10 .f10.far{opacity:.12;filter:grayscale(1)}
+.cm10 .f10 video,.cm10 .f10 .kb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:center/cover}
+.cm10 .lb{position:absolute;top:-178px;width:700px;margin-left:-350px;text-align:center;pointer-events:none;transition:opacity .9s}
+.cm10 .lb.on{opacity:1}.cm10 .lb.nb{opacity:.26}.cm10 .lb.far{opacity:0}
+.cm10 .lb .nm{display:flex;justify-content:center;align-items:baseline;gap:16px}
+.cm10 .lb .nm b{font-size:52px;font-weight:900;color:var(--acc)}.cm10 .lb .nm span{font-family:var(--num);font-size:34px;color:var(--ink)}
+.cm10 .lb .mk{position:absolute;left:0;right:0;top:430px;font-size:30px;font-weight:700;white-space:nowrap}
+.cm10 .sh{position:absolute;right:0;top:150px;width:560px;height:300px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.75) 70%);z-index:2;pointer-events:none}
+.cm10 .cam{position:absolute;right:-230px;top:-30px;width:880px;z-index:3;filter:drop-shadow(-16px 26px 36px rgba(0,0,0,.75))}
+
+/* ---------- 行业每个时期：便签换成真实的撕纸 + 回形针；视频角标换成深色半透明 ---------- */
+.er-keep{width:520px;aspect-ratio:900/284;display:flex;align-items:center;isolation:isolate;background:none !important;color:#2b231a !important;box-shadow:none !important;padding:6px 86px 0 46px !important;font-family:"Songti SC","STSong",serif !important;font-weight:700;font-size:28px !important;line-height:1.45;text-wrap:balance;transform:rotate(-1.5deg)}
+.er-keep::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/note.png) center/100% 100% no-repeat;filter:drop-shadow(0 12px 16px rgba(0,0,0,.5))}
+.er-keep .tape{display:none}
+.er-scr .tag{background:rgba(12,10,8,.62);color:#f3ead8;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:18px;padding:5px 12px}
+
+/* ---------- 一句话页 v10：黑底 + 上下胶片 + 手绘箭头 ---------- */
+.st10{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,#16110c 0%,#090706 70%,#050404 100%);overflow:hidden}
+.st10 .ft{position:absolute;left:0;top:-288px;width:100%;opacity:.95;pointer-events:none}
+.st10 .fb{position:absolute;left:0;bottom:-248px;width:100%;opacity:.95;pointer-events:none}
+.st10 .tx{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;color:#f1e8d6}
+.st10 .k{font-family:var(--mono);font-size:15px;letter-spacing:.36em;color:rgba(255,194,0,.72);margin-bottom:28px}
+.st10 .ln{font-family:"Songti SC","STSong",serif;font-weight:900;font-size:88px;line-height:1.32;display:flex;align-items:center;justify-content:center;gap:22px;white-space:nowrap}
+.st10.big .ln{font-size:110px}
+.st10 .ln em{font-style:normal;color:var(--acc)}
+.hand{display:block;flex:none;color:var(--acc)}
+.st10 .hand{width:170px;height:120px;transform:rotate(38deg);margin:0 8px}
+
+/* ---------- 七步：看图 ---------- */
+.st7{height:100%;display:flex;flex-direction:column;gap:24px}
+.nv7{display:flex;gap:10px}
+.nv7 div{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:46px;border-radius:999px;border:1px solid var(--line);font-size:19px;font-weight:600;color:var(--dim)}
+.nv7 div b{font-size:21px;font-weight:900;color:rgba(255,194,0,.42)}
+.nv7 .past{color:var(--mute)}
+.nv7 .cur{background:var(--acc);border-color:var(--acc);color:#14100a}.nv7 .cur b{color:#14100a}
+.bd7{flex:1;min-height:0;position:relative}
+/* 1 写故事 */
+.sc7{height:100%;display:grid;grid-template-columns:430px 1fr;gap:60px;align-items:center;padding:0 30px}
+.sc7 .idx7{background:#f6f1e6;color:#2a2219;padding:30px 34px 36px;border-radius:3px;transform:rotate(-2.4deg);box-shadow:0 24px 40px rgba(0,0,0,.55);background-image:repeating-linear-gradient(180deg,transparent 0 50px,rgba(80,120,170,.2) 50px 51px);background-position:0 18px}
+.sc7 .idx7 .h{font-size:17px;letter-spacing:.3em;color:#a0281e;font-weight:700;margin-bottom:10px}
+.sc7 .idx7 .t{font-family:"Songti SC",serif;font-weight:700;font-size:34px;line-height:1.48}
+.sc7 .doc{height:100%;background:#f3eee2;color:#2a2219;padding:36px 56px;box-shadow:0 30px 50px rgba(0,0,0,.6);transform:rotate(.7deg);overflow:hidden;mask:linear-gradient(#000 74%,transparent)}
+.sc7 .dt{font-family:"Songti SC",serif;font-weight:900;font-size:32px;margin-bottom:16px}
+.sc7 .dt small{font-family:var(--zh);font-weight:500;font-size:17px;color:#8a7a5a;margin-left:16px;letter-spacing:.24em}
+.sc7 .doc p{font-family:"Songti SC",serif;font-size:23px;line-height:1.72;margin:0 0 10px}
+.sc7 .doc p b{color:#a0281e;margin-right:8px;font-weight:700}
+/* 2 定角色 */
+.ch7{height:100%;display:flex;gap:44px;justify-content:center;align-items:center}
+.ch7 figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.ch7 img{height:440px;border-radius:6px;box-shadow:0 24px 40px rgba(0,0,0,.55);display:block}
+.ch7 figcaption{font-size:23px;font-weight:700;color:var(--ink);letter-spacing:.06em}
+/* 3 画分镜 */
+.sb7{height:100%;display:flex;justify-content:center}
+.sb7 .sheet{width:1400px;height:100%;background:#f4f1ea;color:#2a2620;padding:16px 26px 20px;box-shadow:0 26px 46px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:12px;border-radius:3px}
+.sb7 .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #2a2620;padding-bottom:8px}
+.sb7 .hd b{font-family:"Songti SC",serif;font-weight:900;font-size:24px}.sb7 .hd span{font-size:15px;color:#7a7060;letter-spacing:.1em}
+.sb7 .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:14px 22px}
+.sb7 .sbp{display:flex;gap:12px;min-height:0}
+.sb7 .sbp .im{height:100%;aspect-ratio:9/16;flex:none;background:center/cover;border:2px solid #2a2620;filter:grayscale(1) contrast(1.45) brightness(1.15) sepia(.12)}
+.sb7 .sbp .tx{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:2px}
+.sb7 .sbp b{font-family:var(--num);font-weight:400;font-size:22px;color:#a0281e}
+.sb7 .sbp span{font-family:"Songti SC",serif;font-weight:700;font-size:20px;line-height:1.38}
+.sb7 .sbp em{font-style:normal;font-size:15px;color:#7a7060}
+/* 4 出图 */
+.im7{height:100%;display:flex;gap:18px;justify-content:center;align-items:center}
+.im7 .t{position:relative;height:100%;max-height:490px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;box-shadow:0 22px 40px rgba(0,0,0,.55);animation:im7in .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .1s)}
+.im7 .t img{width:100%;height:100%;object-fit:cover;display:block}
+.im7 .t i{position:absolute;left:10px;top:10px;font-style:normal;font-family:var(--num);font-size:18px;color:#fff;background:rgba(0,0,0,.5);padding:2px 9px;border-radius:4px}
+@keyframes im7in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+/* 5 动起来 */
+.mv7{height:100%;display:flex;align-items:center;justify-content:center;gap:34px}
+.mv7 figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.mv7 img,.mv7 video{height:440px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 24px 44px rgba(0,0,0,.6);display:block;background:#000}
+.mv7 figcaption{font-size:26px;font-weight:800;color:var(--ink)}
+.mv7 .hand{width:200px;height:140px;transform:rotate(38deg)}
+/* 6 配声音 / 7 剪成片：轨道 */
+.pl{width:76px;height:76px;border-radius:50%;border:0;background:var(--acc);cursor:pointer;flex:none;position:relative;box-shadow:0 10px 24px rgba(255,194,0,.25)}
+.pl i{position:absolute;left:30px;top:24px;width:0;height:0;border-left:24px solid #14100a;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.playing .pl i{left:26px;top:25px;width:24px;height:26px;border:0;border-left:8px solid #14100a;border-right:8px solid #14100a;box-sizing:border-box}
+.st7 .lanes{flex:1;display:flex;gap:16px;min-width:0}
+.st7 .lanes .lb{display:flex;flex-direction:column;flex:none;width:118px}
+.st7 .lanes .lb b{height:64px;margin:10px 0;display:flex;align-items:center;justify-content:flex-end;font-size:19px;color:var(--mute);font-weight:600;white-space:nowrap}
+.st7 .area{position:relative;flex:1;min-width:0;cursor:pointer}
+.st7 .lane{position:relative;height:64px;margin:10px 0;border-radius:6px;background:rgba(255,255,255,.035);overflow:hidden}
+.lane.cues i{position:absolute;top:16px;bottom:16px;border-radius:3px;background:rgba(255,194,0,.26);box-shadow:inset -2px 0 0 #1b1712}.lane.cues i.on{background:var(--acc)}
+.lane.wav{display:flex;align-items:center;gap:1px;padding:0 2px}
+.lane.wav i{flex:1;background:rgba(243,234,216,.26);border-radius:1px}.lane.wav i.on{background:rgba(255,194,0,.85)}
+.st7 .area .phd{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.7);left:0;pointer-events:none}
+.st7 .tm{font-family:var(--num);font-size:22px;color:var(--mute);flex:none;width:120px;text-align:right}
+.sd7{height:100%;display:flex;flex-direction:column;justify-content:center;gap:56px;padding:0 10px}
+.sd7 .cap7{text-align:center;font-family:"Songti SC",serif;font-weight:700;font-size:50px;min-height:72px;color:var(--ink)}
+.sd7 .trk{display:flex;align-items:center;gap:22px}
+.ed7{height:100%;display:flex;gap:28px}
+.ed7 .mon{position:relative;height:100%;aspect-ratio:9/16;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 24px 44px rgba(0,0,0,.6);flex:none}
+.ed7 .mon video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.ed7 .mon .pl{position:absolute;left:50%;top:50%;translate:-50% -50%;transition:opacity .3s}
+.playing .ed7 .mon .pl{opacity:0;pointer-events:none}
+.ed7 .tl{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;background:#14110e;border:1px solid var(--line);border-radius:12px;padding:16px 24px 14px}
+.ed7 .lanes .lb b{height:56px;margin:8px 0}
+.ed7 .lanes .lb b:first-child{height:24px;margin:0}
+.ed7 .lane{height:56px;margin:8px 0}
+.ed7 .ru{position:relative;height:24px}
+.ed7 .ru i{position:absolute;top:0;bottom:0;border-left:1px solid rgba(243,234,216,.3)}
+.ed7 .ru span{position:absolute;left:6px;top:1px;font-family:var(--num);font-size:14px;color:var(--dim)}
+.lane.th i{position:absolute;top:0;bottom:0;background:center/cover;border-right:1px solid #000}
+.lane.sub i{position:absolute;top:12px;bottom:12px;background:rgba(130,175,255,.2);border-radius:3px;overflow:hidden}
+.lane.sub i span{display:block;font-size:11px;line-height:32px;white-space:nowrap;padding:0 4px;color:#cfdcff}
+.lane.sub i.on{background:rgba(130,175,255,.6)}
+.ed7 .tm{align-self:flex-end}
+
+/* ---------- 工具怎么选 v10：胡桃木 + 官方 logo ---------- */
+.sh10{height:100%;display:flex;flex-direction:column;justify-content:center;gap:30px}
+.sh10 .row{position:relative;height:210px;margin:0 70px}
+.sh10 .plk{position:absolute;left:-30px;bottom:0;width:calc(100% + 60px);height:100px;filter:drop-shadow(0 28px 26px rgba(0,0,0,.7))}
+.sh10 .its{position:absolute;left:0;right:0;bottom:78px;display:flex;justify-content:center;align-items:flex-end;gap:70px;perspective:900px}
+.sh10 .it{position:relative;display:flex;flex-direction:column;align-items:center}
+.sh10 .it.r{translate:0 -40px}.sh10 .it.r.on{translate:0 0;transition:opacity .5s,translate .6s cubic-bezier(.3,1.4,.5,1)}
+.sh10 .ic{position:relative;width:124px;height:124px;border-radius:24%;overflow:hidden;transform:rotateX(9deg) rotateY(var(--ry));transform-origin:50% 100%;background:#111;box-shadow:0 -3px 0 rgba(255,255,255,.16),0 -5px 0 rgba(0,0,0,.35),0 10px 18px rgba(0,0,0,.55)}
+.sh10 .it.main .ic{width:160px;height:160px}
+.sh10 .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.sh10 .ic .gl{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.32),rgba(255,255,255,.06) 40%,transparent 55%,rgba(0,0,0,.18));pointer-events:none}
+.sh10 .cs{position:absolute;left:-8%;right:-8%;bottom:-12px;height:22px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),transparent 72%);z-index:-1}
+.sh10 .nm{position:absolute;top:calc(100% + 36px);white-space:nowrap;font-size:17px;font-weight:700;letter-spacing:.06em;color:#f0dcb8;text-shadow:0 1px 0 rgba(0,0,0,.7),0 -1px 0 rgba(255,255,255,.12)}
+.sh10 .lg{display:flex;justify-content:center;gap:46px;margin-top:4px}
+.sh10 .lg div{display:flex;flex-direction:column;gap:2px}.sh10 .lg b{font-size:19px}.sh10 .lg span{font-size:16px;color:var(--mute)}
+
+/* ---------- LibTV 怎么收费：官网截图 ---------- */
+.pr10{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.pr10 img{height:calc(100% - 36px);max-width:100%;border-radius:18px;box-shadow:0 26px 50px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08)}
+.pr10 .src{font-size:16px;color:var(--dim)}
+
+/* ===== 第 11 轮 ===== */
+/* 左边目录窄一点 */
+#toc{width:220px;padding:20px 14px}
+#main{left:220px}
+.toc-logo{gap:8px}.toc-logo img{height:34px}.toc-logo img.dbx{height:46px}.toc-logo i{font-size:18px}
+.toc-kick{font-size:12px;margin:8px 0 10px}
+.toc-part{font-size:18px;margin:16px 0 6px;gap:8px}.toc-part .no{font-size:16px;width:22px}
+.toc-sec{font-size:15px;padding:6px 8px 6px 30px}
+/* 第一幕结束，课件慢慢淡入 */
+html.eye-loaded:not(.eye-static) #app{animation:app11 1.8s cubic-bezier(.3,0,.2,1) both}
+@keyframes app11{from{opacity:0;filter:brightness(.4)}to{opacity:1;filter:none}}
+/* 什么是 AI：一句话，黑体 */
+.wa10 .a{font-family:"PingFang SC","Heiti SC","Microsoft YaHei",sans-serif;font-weight:800;font-size:72px;line-height:1.38;letter-spacing:.01em}
+/* 四个阶段：摄影机上面不裁，只裁左右 */
+.cm10{overflow:visible;overflow-x:clip;overflow-y:visible}
+/* 每个时期的撕纸便签：黑体、字大、颜色深 */
+.er-keep{width:580px;font-family:"PingFang SC","Heiti SC","Microsoft YaHei",sans-serif !important;font-weight:700;font-size:32px !important;color:#1c1712 !important;line-height:1.42;padding:8px 96px 0 52px !important}
+/* 一句话页：胶片打卷的地方放在正中，往上下边缘慢慢淡掉；不要黄色小字 */
+#main:has(.st10){background:#060504}
+.st10{background:radial-gradient(70% 60% at 50% 50%,#15100b 0%,#080605 70%,#060504 100%)}
+.st10 .k{display:none}
+.st10 .bt,.st10 .bb{position:absolute;left:0;right:0;height:210px;overflow:hidden;pointer-events:none}
+.st10 .bt{top:0;mask:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 22%,#000 70%)}
+.st10 .bb{bottom:0;mask:linear-gradient(to top,transparent 0,rgba(0,0,0,.35) 22%,#000 70%)}
+.st10 .bt img,.st10 .bb img{position:absolute;width:140%;opacity:.95}
+.st10 .bt img{left:-41%;bottom:0}
+.st10 .bb img{left:1%;top:0;transform:scale(-1,-1)}
+/* 工具架：木板薄一点、整体小一点，底下的小字不要了 */
+.sh10{gap:46px}
+.sh10 .row{height:170px;margin:0 190px}
+.sh10 .plk{left:-20px;width:calc(100% + 40px);height:44px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.65))}
+.sh10 .its{bottom:32px;gap:60px}
+.sh10 .ic{width:108px;height:108px}.sh10 .it.main .ic{width:136px;height:136px}
+.sh10 .cs{bottom:-8px;height:16px}
+.sh10 .nm{top:calc(100% + 12px);font-size:13px;letter-spacing:.08em}
+.sh10 .lg{display:none}
+
+/* 03 模型发展：三件怪事里的乱码招牌、静音；开场只问不答 */
+.w3t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.w3t .w3sg{writing-mode:horizontal-tb;white-space:nowrap;font-family:"Songti SC",serif;font-size:56px;font-weight:900;letter-spacing:.12em;color:#15110a;background:#efe7d6;padding:16px 28px;border-radius:6px;box-shadow:0 0 0 6px #2a2219,0 18px 40px rgba(0,0,0,.5)}
+.w3t small,.w3m small{font-family:var(--hand);font-size:20px;color:var(--red)}
+.w3m{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.w3m svg{width:70%;max-height:200px}
+.w3.ask .why{color:var(--acc);font-family:var(--hand);font-size:24px}
+
+/* 03 v10.3：照片墙（先想一想 01）、教材说明换正文字体、对抗分两步、错字招牌照片 */
+.ln4m{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:4px;position:relative}
+.ln4m i{display:block;background:center/cover;border-radius:3px;position:relative;z-index:1;transition:transform .25s ease,box-shadow .25s ease}
+.ln4m i:hover{transform:scale(2.8);z-index:20;box-shadow:0 14px 34px rgba(0,0,0,.75)}
+.dw7a .cap{font-family:var(--zh);font-size:25px;font-weight:500;line-height:1.65;transform:none}
+.du7 .who{min-height:64px}
+.du7 .arr svg{width:84px;display:block;margin:0 auto}
+.du7 .pc.fake7 .m{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.du7 .pc.fake7:not(.in) .m{transform:translateX(-360px) scale(.85);opacity:0}
+.w3t .w3img{width:360px;height:240px;background:center top/cover no-repeat;border-radius:8px;box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.du7 .who>div{position:relative}
+.du7 .who .term{position:absolute;left:0;top:100%}
+
+/* ===== 第 12 轮 ===== */
+/* 04 什么是 AI：一句话，大一点 */
+.wa10 .a{font-size:96px;line-height:1.3}
+/* 05 什么是 AI · 图解 */
+.wa11{height:100%;display:grid;grid-template-columns:1fr 80px 1fr;align-items:stretch}
+.wa11 .wc{display:flex;flex-direction:column;gap:22px;padding:6px 6px 0;min-width:0}
+.wa11 .wh{display:flex;flex-direction:column;gap:10px}
+.wa11 .wg{align-self:flex-start;font-size:20px;font-weight:800;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--mute)}
+.wa11 .ai .wg{background:var(--acc);border-color:var(--acc);color:#14100a}
+.wa11 .wh b{font-size:32px;font-weight:800;line-height:1.3}
+.wa11 .wr{flex:1;min-height:0;display:flex;align-items:center;gap:22px}
+.wa11 .wv{align-self:center;justify-self:center;font-family:var(--num);font-size:40px;color:var(--dim)}
+.wa11 .wru{width:250px;flex:none;background:#f6f1e6;color:#2a2219;padding:20px 24px 22px;border-radius:3px;transform:rotate(-2deg);box-shadow:0 20px 34px rgba(0,0,0,.55);font-size:25px;font-weight:700;line-height:1.8;background-image:repeating-linear-gradient(180deg,transparent 0 44px,rgba(80,120,170,.2) 44px 45px);background-position:0 8px}
+.wa11 .wru .rt{font-size:16px;letter-spacing:.2em;color:#a0281e;font-weight:700;line-height:1.4;margin-bottom:4px}
+.wa11 .wru .rs{color:#a0281e;font-weight:900}
+.wa11 .wa{font-style:normal;font-size:40px;color:var(--acc);flex:none}
+.wa11 .wt{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;flex:none}
+.wa11 .wt .wp{width:200px;height:250px;border-radius:8px;background:center/cover;box-shadow:0 18px 30px rgba(0,0,0,.5)}
+.wa11 .wt figcaption{font-size:21px;color:var(--mute);white-space:nowrap}
+.wa11 .wt figcaption em{font-style:normal;font-weight:800;color:var(--ink)}
+.wa11 .wst{position:absolute;right:-14px;top:-14px;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff;box-shadow:0 8px 16px rgba(0,0,0,.45)}
+.wa11 .wst.no{background:#d9453b}
+.wa11 .wst.ok{background:#3aa35a}
+.wa11 .wl{width:240px;flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.wa11 .wl i{aspect-ratio:1;border-radius:4px;background:center/cover;opacity:0;transform:scale(.8);transition:opacity .4s var(--d),transform .4s var(--d)}
+.wa11 .wl.on i{opacity:1;transform:none}
+.wa11 .wrb{width:120px;flex:none;transform:scaleX(-1);filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
+.wa11 .wb{font-size:24px;font-weight:700;color:var(--acc);padding-bottom:6px}
+.wa11 .old .wb{color:#e8826f}
+/* 21 对抗：专业叫法横着排，不再被图挡住；图标换成真画笔、真放大镜 */
+.du7 .who>div{display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
+.du7 .who .term{position:static;margin-top:0;white-space:nowrap}
+.du7 .av{width:78px;height:78px;border-radius:0;background:url(img/brush.png) center/contain no-repeat !important;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.du7 .av.j{background-image:url(img/loupe.png) !important}
+.du7 .av svg{display:none}
+/* 23 扩散：雪花撒到哪一档，下面那一格就亮 */
+.nz6 .th{transition:box-shadow .3s,opacity .3s;opacity:.55}
+.nz6 .th.on{opacity:1;box-shadow:0 0 0 2px var(--acc)}
+/* 22 对抗：图标 + 名字 + 专业叫法一行放下 */
+.du7 .who{gap:10px}
+.du7 .av{width:60px;height:60px}
+.du7 .who b{font-size:28px;white-space:nowrap}
+.du7 .who .term{font-size:16px;padding:1px 8px}
+
+/* ===== 第 14 轮 ===== */
+/* 30 拍视频的三个问题：静音图标换成圆形玻璃徽章 + 一条平的声音轨；整列居中，办法改成卡片 */
+.w3m{gap:22px}
+.w3m .mb{width:190px;height:190px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 28%,#3a3027,#1d1712 62%,#15110d);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -10px 24px rgba(0,0,0,.45),0 22px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08)}
+.w3m .mb svg{width:118px;height:118px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.w3m .trk{display:flex;align-items:center;gap:12px;width:300px;height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.w3m .trk b{font-size:16px;font-weight:700;color:var(--mute)}
+.w3m .trk i{flex:1;height:2px;background:repeating-linear-gradient(90deg,rgba(243,234,216,.4) 0 3px,transparent 3px 7px)}
+.w3m .trk em{font-style:normal;font-size:14px;font-weight:700;color:#e5534b}
+.w3:not(.ask) .w3c{align-items:center;text-align:center}
+.w3:not(.ask) .w3c .t{text-align:center}
+.w3:not(.ask) .w3c .why{text-align:center}
+.w3:not(.ask) .w3c .fix{margin-top:18px;border-left:0;border-radius:18px;background:linear-gradient(180deg,rgba(255,194,0,.13),rgba(255,194,0,.04));box-shadow:inset 0 0 0 1px rgba(255,194,0,.3);padding:14px 22px 16px;display:flex;flex-direction:column;align-items:center;gap:9px;width:100%;max-width:440px;font-size:21px;line-height:1.5}
+.w3c .fix .ft{font-style:normal;font-size:15px;font-weight:800;letter-spacing:.24em;color:#14100a;background:var(--acc);border-radius:999px;padding:2px 10px 2px 14px}
+/* 42 LibTV 收费：每月会员 / 加油包 */
+.pr10.two .pt{display:flex;gap:12px;flex:none}
+.pr10.two .pt span{height:44px;display:flex;align-items:center;padding:0 22px;border-radius:999px;border:1px solid var(--line);font-size:19px;font-weight:700;color:var(--mute);transition:background .3s,color .3s,border-color .3s}
+.pr10.two .pt span.on{background:var(--acc);border-color:var(--acc);color:#14100a}
+.pr10.two .ims{position:relative;flex:1;min-height:0;width:100%}
+.pr10.two .ims img{position:absolute;left:50%;top:0;height:100%;max-width:100%;translate:-50% 0;object-fit:contain;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.pr10.two .ims img.on{opacity:1;transform:none}
+.w3:not(.ask) .w3c .w3v{align-self:stretch}

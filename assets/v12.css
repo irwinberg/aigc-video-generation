@@ -1,0 +1,22 @@
+/* v12：第 21 轮起的修改（这个文件最后加载） */
+
+/* 05 以前靠人教 / AI 靠自己学：箭头换成渐细的金色箭头 + 一颗往猫那边走的光点；右边猫照片两头柔和淡出，不再露出被裁的一条 */
+.k13ar{height:26px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 26'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23FFC200' stop-opacity='0'/%3E%3Cstop offset='.55' stop-color='%23FFC200' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23FFC200'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M1 12.2 L64 10.4 L64 15.6 L1 13.8 Z' fill='url(%23g)'/%3E%3Cpath d='M57 2.5 C62.5 8 62.5 18 57 23.5 L89 13 Z' fill='%23FFC200'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 0 6px rgba(255,194,0,.35))}
+.k13ar::after{content:none}
+.k13ar2{transform:scaleX(-1)}
+.k13ar::before{content:"";position:absolute;top:50%;left:0;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fff3c4;box-shadow:0 0 12px 3px rgba(255,194,0,.75);opacity:0;animation:k13dot 2s cubic-bezier(.5,0,.6,1) infinite}
+@keyframes k13dot{0%{left:0;opacity:0}25%{opacity:1}75%{opacity:1}100%{left:calc(100% - 32px);opacity:0}}
+.k13in:has(.k13riv){-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 3%,#000 22%,#000 78%,transparent 97%);mask-image:linear-gradient(90deg,transparent 0,transparent 3%,#000 22%,#000 78%,transparent 97%)}
+.k13riv{-webkit-mask-image:none;mask-image:none}
+/* 05 左边的规则：真的记事本纸（Codex 生成）+ 手写字，蓝色圆珠笔字、红色标题 */
+.k13sd:first-child .k13in{overflow:visible;align-items:flex-start}
+.k13nt{position:relative;isolation:isolate;width:244px;aspect-ratio:700/989;background:none !important;box-shadow:none !important;border-radius:0;padding:56px 14px 0 60px;transform:rotate(-3deg);font-family:var(--hand);color:#22306a;font-size:27px;font-weight:400;line-height:1.62}
+.k13nt::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/notepad.png) center/100% 100% no-repeat;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+.k13rt{font-family:var(--hand);font-size:19px;letter-spacing:.12em;color:#b8382c;margin-bottom:2px}
+.k13rr{color:#b8382c;font-weight:400}
+.k13in:has(.k13riv){-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 9%,#000 28%,#000 72%,transparent 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,transparent 9%,#000 28%,#000 72%,transparent 91%,transparent 100%)}
+
+/* 实操四个模型页：底部「模型能力地图」链接 */
+.tk6{position:relative}
+.tklk{position:absolute;right:0;bottom:70px;display:inline-flex;align-items:center;gap:12px;padding:14px 30px;border-radius:999px;background:#FFC200;color:#1a1408;font:700 24px/1 var(--sans,inherit);text-decoration:none;box-shadow:0 6px 22px rgba(255,194,0,.28);white-space:nowrap}
+.tklk i{font-style:normal;font-size:28px;transition:transform .2s}.tklk:hover i{transform:translateX(5px)}

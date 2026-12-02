@@ -1,0 +1,75 @@
+/* v11：什么是 AI（AI = 人工 + 智能）、认猫（以前的电脑 vs AI，上下两行）。类名一律 a11- / c11- 开头，避免撞名 */
+
+/* ---------- 认猫：中间一只猫，左右两个"判官" ---------- */
+.k13{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 90px 330px 90px minmax(0,1fr);align-items:center;column-gap:18px}
+.k13sd{display:flex;flex-direction:column;align-items:center;gap:26px;min-width:0}
+.k13hd{height:78px;display:flex;align-items:center}
+.k13old{font-size:52px;font-weight:900;line-height:1;color:var(--ink)}
+.k13ai{background:var(--acc);color:#14100a;font-family:"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:900;font-size:60px;letter-spacing:-.02em;padding:4px 22px 8px;border-radius:12px;line-height:1}
+.k13in{width:100%;height:230px;min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.k13nt{width:280px;background:#f6f1e6;color:#2a2219;padding:14px 24px 16px;border-radius:3px;transform:rotate(-2deg);box-shadow:0 18px 30px rgba(0,0,0,.55);font-size:22px;font-weight:700;line-height:1.55}
+.k13rt{font-size:14px;letter-spacing:.2em;color:#a0281e;line-height:1.4;margin-bottom:2px}
+.k13rr{color:#a0281e;font-weight:900}
+.k13riv{width:100%;display:flex;flex-direction:column;gap:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.k13row{overflow:hidden}
+.k13trk{display:flex;gap:10px;width:max-content;animation:a12flow 55s linear infinite reverse}
+.k13row1 .k13trk{animation-duration:70s}
+.k13trk i{flex:none;width:118px;height:92px;border-radius:6px;background:center/cover}
+.k13ar{position:relative;height:4px;margin-top:104px;background:var(--acc);border-radius:2px;font-style:normal}
+.k13ar::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-top:4px solid var(--acc);border-right:4px solid var(--acc);border-radius:2px}
+.k13al::after{right:-1px;transform:translateY(-50%) rotate(45deg)}
+.k13ar2::after{left:-1px;transform:translateY(-50%) rotate(-135deg)}
+.k13md{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:104px}
+.k13cat{width:330px;height:370px;border-radius:14px;background:center/cover;box-shadow:0 26px 50px rgba(0,0,0,.6)}
+.k13q{font-size:34px;font-weight:800;color:var(--ink)}
+.k13st{position:absolute;top:calc(104px + 290px);white-space:nowrap;font-size:30px;font-weight:900;color:#fff;padding:8px 22px;border-radius:999px;box-shadow:0 10px 20px rgba(0,0,0,.5)}
+.k13no{left:-34px;background:#d9453b;rotate:-8deg}
+.k13ok{right:-34px;background:#3aa35a;rotate:8deg}
+
+/* ---------- 自回归：说话 = 画画 ---------- */
+.t12{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;column-gap:24px;row-gap:22px}
+.t12c1{grid-column:1}.t12c3{grid-column:3}
+.t12p{grid-row:2;height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;min-width:0}
+.t12lb{grid-row:1;justify-self:center;font-size:28px;font-weight:800;color:var(--mute)}
+.t12ws{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:560px}
+.t12ws span{font-size:54px;font-weight:900;line-height:1;background:var(--acc);color:#14100a;padding:12px 16px;border-radius:10px;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.t12ws span.on{opacity:1;transform:none}
+.t12cd{min-height:52px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.t12cd span{font-size:24px;font-weight:700;padding:8px 16px;border:2px solid var(--line);border-radius:10px;color:var(--mute)}
+.t12cd span small{font-family:var(--num);font-size:20px;margin-left:8px}
+.t12cd span.win{border-color:var(--acc);color:var(--acc)}
+.t12eq{grid-column:2;grid-row:2;align-self:center;font-size:90px;font-weight:300;color:var(--mute);text-align:center;line-height:1}
+.t12ts{width:340px;height:340px;display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:rgba(255,255,255,.04);border-radius:8px;padding:2px}
+.t12ts i{background-size:800% 800%;opacity:0;transition:opacity .25s;border-radius:1px}
+.t12ts i.on{opacity:1}
+.t12ts i.nx{opacity:1;background:none;outline:3px solid var(--acc);outline-offset:-3px;animation:t12blink .9s steps(1) infinite}
+@keyframes t12blink{50%{outline-color:transparent}}
+.t12qs{grid-column:1/-1;grid-row:3;margin-top:14px;display:flex;justify-content:center;gap:26px}
+.t12q{font-size:30px;font-weight:800;padding:14px 30px;border:2px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+
+/* ---------- AI = 人工 + 智能（和第 2 页 AI × 视频 同一套大字） ---------- */
+.a12{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+.a12eq{display:flex;align-items:center;gap:30px;line-height:1}
+.a12ai{background:var(--acc);color:#14100a;font-family:"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:900;font-size:124px;letter-spacing:-.02em;padding:4px 32px 8px;border-radius:16px}
+.a12eq i{font-style:normal;font-size:88px;font-weight:300;color:var(--mute)}
+.a12w{font-family:var(--zh);font-weight:900;font-size:124px;color:var(--ink);transition:color .45s}
+.a12w.on{color:var(--acc)}
+.a12band{position:relative;width:100%;height:206px}
+.a12riv{position:absolute;left:0;top:0;bottom:0;right:0;display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:0;transition:opacity .7s,right .9s cubic-bezier(.2,.8,.2,1);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.a12.s1 .a12riv{opacity:1}
+.a12.s2 .a12riv{right:250px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 72%,transparent)}
+.a12row{overflow:hidden}
+.a12trk{display:flex;gap:12px;width:max-content;animation:a12flow 70s linear infinite}
+.a12row1 .a12trk{animation-duration:90s}
+@keyframes a12flow{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.a12trk i{position:relative;flex:none;width:136px;height:94px;border-radius:6px;background:#1c1712 center/cover;font-style:normal}
+.a12trk i.a12tx{display:flex;align-items:center;justify-content:center;text-align:center;background:#efe7d6;color:#2a2219;font-size:16px;font-weight:700;line-height:1.45}
+.a12trk i.a12vd::after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;background:rgba(0,0,0,.28);border-radius:6px}
+.a12bot{position:absolute;right:30px;top:50%;height:250px;opacity:0;transform:translateY(-50%) scale(.85);transition:opacity .6s .25s,transform .6s .25s}
+.a12.s2 .a12bot{opacity:1;transform:translateY(-50%)}
+.a12bot img{position:relative;height:100%;transform:scaleX(-1);filter:drop-shadow(0 20px 26px rgba(0,0,0,.6))}
+.a12gl{position:absolute;left:-45%;right:-45%;top:-12%;bottom:-12%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,194,0,.22),transparent 70%)}
+.a12qs{display:flex;gap:26px}
+.a12q{display:flex;align-items:center;gap:16px;font-size:32px;font-weight:800;padding:16px 32px;border:2px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.a12q span{color:var(--acc)}

@@ -1,0 +1,143 @@
+/* v9：logo 比例、四件事只留大标题、过渡页、便签、机器人认猫、机器人气泡、滚动胶卷、案例墙 2、一句话页 */
+.toc-logo{gap:12px}
+.toc-logo img{height:44px}
+.toc-logo img.dbx{height:60px;border-radius:0}
+.p4d{display:none}
+.p4t{font-size:44px;margin-top:6px}
+.p4n{font-size:28px}
+
+/* ---------- 过渡页 ---------- */
+.tt8{position:absolute;inset:0;background:#050403 72% 50%/cover no-repeat;animation:tt8 2.4s ease-out both}
+@keyframes tt8{from{filter:brightness(.4);transform:scale(1.06)}to{filter:none;transform:none}}
+.tt8 .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,3,.92) 0%,rgba(5,4,3,.7) 38%,rgba(5,4,3,0) 70%)}
+.tt8 .tx{position:absolute;left:110px;top:50%;translate:0 -50%;max-width:760px;animation:tt8t 1.6s .5s both}
+@keyframes tt8t{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.tt8 .k{font-family:var(--mono);font-size:16px;letter-spacing:.32em;color:var(--acc)}
+.tt8 h2{font-family:"Songti SC","STSong",serif;font-weight:900;font-size:100px;line-height:1.18;color:#f6eedb;margin:22px 0 18px;letter-spacing:.02em}
+.tt8 .s{font-size:24px;color:rgba(246,238,219,.7);letter-spacing:.2em}
+
+/* ---------- 便签：照片 → 规则 ---------- */
+.nt8{position:relative;display:grid;grid-template-columns:470px 1fr;gap:90px;height:100%;align-items:center;padding:0 30px}
+.nt8 .ph .pola{--cps:28px}
+.nt8 .ns{display:grid;grid-template-columns:1fr 1fr;gap:36px 40px}
+.pn8{position:relative;min-height:170px;padding:30px 26px 24px;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 70%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 88%,#000) 100%);color:#2b2620;font-family:var(--hand);font-size:40px;line-height:1.25;border-radius:2px 2px 28px 2px / 2px 2px 10px 2px;box-shadow:0 1px 1px rgba(0,0,0,.18),10px 18px 22px -12px rgba(0,0,0,.75);rotate:var(--r)}
+.pn8::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:linear-gradient(rgba(0,0,0,.07),rgba(0,0,0,0))}
+.pn8 b{display:block;font-family:var(--num);font-weight:400;font-size:22px;color:rgba(43,38,32,.55);margin-bottom:6px}
+.pn8.r{translate:0 -24px;opacity:0;transition:opacity .45s,translate .55s cubic-bezier(.3,1.5,.5,1)}
+.pn8.r.on{translate:0 0;opacity:1}
+.arr8{position:absolute;left:520px;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--acc);font-size:16px;width:110px;text-align:center;line-height:1.3}
+.arr8 .arw{width:90px}
+
+/* ---------- 按便签认一认 ---------- */
+.jd8{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;height:100%;align-items:center}
+.jd8 .jc{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center}
+.jd8 .pic{position:relative}.jd8 .pola{--cps:24px}
+.stp8{position:absolute;left:50%;top:42%;translate:-50% -50%;rotate:-10deg;font-size:40px;font-weight:900;border:5px solid;border-radius:12px;padding:4px 16px;white-space:nowrap;background:rgba(14,11,8,.6)}
+.stp8.r{opacity:0;transform:scale(1.6);transition:opacity .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.stp8.r.on{opacity:1;transform:none}
+.stp8.ok{color:#5fd07a}.stp8.no{color:var(--red)}
+.jd8 .chk{display:flex;flex-direction:column;gap:12px}
+.mn8{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:linear-gradient(165deg,#fff3a0,#ffe56a);color:#2b2620;font-family:var(--hand);font-size:28px;border-radius:2px 2px 16px 2px;box-shadow:6px 10px 14px -8px rgba(0,0,0,.7)}
+.mn8 b{font-family:var(--zh);font-size:30px;font-weight:900}
+.mn8 b.ok{color:#2f9a52}.mn8 b.no{color:var(--red)}
+.mn8 b.r{translate:none;transform:scale(.3);transition:opacity .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}.mn8 b.r.on{transform:none}
+.jd8 .why{position:absolute;left:50%;bottom:0;translate:-50% 0;font-size:30px;font-weight:800;color:#14100a;background:var(--acc);padding:10px 30px;border-radius:12px}
+.jd8 .why.r{translate:-50% 14px}.jd8 .why.r.on{translate:-50% 0}
+
+/* ---------- 机器人认猫墙 ---------- */
+.la9{position:relative;height:100%}
+.la9 .hd{font-size:22px;color:var(--mute);margin-bottom:10px}
+.wall9{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;width:1160px}
+.t9{position:relative;aspect-ratio:1.42;background:center/cover;border-radius:5px;animation:pop .45s both;animation-delay:var(--d);transition:filter .4s,opacity .4s}
+.t9 .mk{position:absolute;right:5px;top:5px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1);transition-delay:var(--d)}
+.t9 .mk.ok{background:#2f9a52}.t9 .mk.no{background:var(--red)}
+.la9.scan .t9 .mk{transform:none}
+.la9.scan .t9:has(.mk.no){filter:grayscale(.6) brightness(.55)}
+.t9 .ol{position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 0;white-space:nowrap;background:#2f9a52;color:#fff;font-size:17px;font-weight:700;padding:3px 12px;border-radius:99px;opacity:0;transition:opacity .4s}
+.la9.odd .t9.odd{outline:4px solid #5fd07a;outline-offset:2px;z-index:3;transform:scale(1.25);transition:transform .4s}
+.la9.odd .t9.odd .ol{opacity:1}
+.bot9{position:absolute;right:-10px;bottom:30px;width:270px;display:flex;flex-direction:column;align-items:center}
+.bot9 img{width:250px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
+.bot9 .bb{position:absolute;bottom:calc(100% - 6px);right:30px;width:270px;background:#fff;color:#1a1a1a;font-size:20px;font-weight:600;line-height:1.45;padding:14px 18px;border-radius:18px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.bot9 .bb small{font-size:16px;font-weight:500;color:#555}
+.bot9 .bb::after{content:"";position:absolute;right:70px;bottom:-14px;border:10px solid transparent;border-top:16px solid #fff;border-bottom:0}
+.la9 .def{position:absolute;left:0;bottom:0;font-size:32px;font-weight:800;color:#14100a;background:var(--acc);padding:10px 34px;border-radius:14px;white-space:nowrap}
+
+/* ---------- 机器人说一句话 ---------- */
+.tk9{position:relative;background:radial-gradient(90% 90% at 30% 100%,#2a2217,#120f0c);overflow:visible !important}
+.tk9 .rb{position:absolute;left:2%;bottom:0;width:46%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
+.bub9{position:absolute;right:4%;top:8%;width:58%;min-height:42%;background:linear-gradient(180deg,#ffffff,#f1f1f1);color:#151515;border-radius:24px;padding:18px 22px;font-family:"PingFang SC","Heiti SC",sans-serif;font-weight:600;font-size:25px;line-height:1.5;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+.bub9::after{content:"";position:absolute;left:-14px;bottom:22px;width:34px;height:30px;background:#f4f4f4;clip-path:path('M34 0 C 26 14, 14 24, 0 30 C 18 30, 30 24, 34 14 Z')}
+
+/* ---------- 滚动胶卷 + 摄影机 ---------- */
+.cm9{position:relative;height:100%;overflow:hidden}
+.cm9 .belt{position:absolute;left:0;right:0;top:120px;height:300px;background:#141210;box-shadow:0 22px 44px rgba(0,0,0,.6)}
+.cm9 .belt::before,.cm9 .belt::after{content:"";position:absolute;left:0;right:0;height:16px;opacity:.85;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16'%3E%3Crect x='8' y='3' width='14' height='10' rx='2.5' fill='%23ddd3bf'/%3E%3C/svg%3E") repeat-x 0 0/30px 16px;animation:holes 2.4s linear infinite}
+.cm9 .belt::before{top:14px}.cm9 .belt::after{bottom:14px}
+@keyframes holes{to{background-position:-30px 0}}
+.cm9 .rail{position:absolute;left:0;top:44px;display:flex;gap:16px;transition:transform 1.3s cubic-bezier(.65,0,.25,1)}
+.cm9 .f9{position:relative;width:300px;height:212px;flex:none;overflow:hidden;background:#000;border-radius:2px;opacity:.28;filter:grayscale(1);transition:opacity .6s,filter .6s}
+.cm9 .f9.on{opacity:1;filter:none}
+.cm9 .f9 video,.cm9 .f9 .kb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:center/cover}
+.cm9 .f9 .kb{animation:kb 9s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14)}}
+.cm9 .spot{position:absolute;left:0;top:60px;width:1120px;height:420px;background:radial-gradient(34% 50% at 50% 50%,rgba(255,236,190,.09),transparent 70%);pointer-events:none}
+.cm9 .cam{position:absolute;right:-30px;top:30px;width:520px;z-index:3;filter:drop-shadow(-10px 20px 30px rgba(0,0,0,.7))}
+.cm9 .lb{position:absolute;left:60px;width:1000px;text-align:center;opacity:0;transition:opacity .5s;pointer-events:none}
+.cm9 .lb.on{opacity:1}
+.cm9 .lb .nm{position:absolute;left:0;right:0;top:20px;display:flex;justify-content:center;align-items:baseline;gap:16px}
+.cm9 .lb .nm b{font-size:52px;font-weight:900;color:var(--acc)}.cm9 .lb .nm span{font-family:var(--num);font-size:34px;color:var(--ink)}
+.cm9 .lb .mk{position:absolute;left:0;right:0;top:452px;font-size:30px;font-weight:700}
+
+/* ---------- 换脸三联图（萌芽期） ---------- */
+.tri8{position:absolute;inset:0;background:#000}
+.tri8 img{width:100%;height:100%;object-fit:contain}
+.tri8 span{position:absolute;bottom:14px;translate:-50% 0;background:rgba(0,0,0,.72);color:#fff;font-size:18px;padding:4px 12px;border-radius:6px;white-space:nowrap}
+.tri8 span.y{background:var(--acc);color:#14100a;font-weight:800}
+/* 阶段页右边只留重点 */
+.er-ev,.er-fc{display:none !important}
+.er-say{font-size:40px !important;line-height:1.3}
+.er-r{justify-content:center;gap:22px !important}
+.er-r .mt{padding:10px 0 !important;font-size:22px !important;grid-template-columns:120px 1fr 150px !important}
+.er-r .mt .v{font-size:28px !important}
+.er-keep{font-size:32px !important;padding:10px 26px 12px !important}
+
+/* ---------- 案例墙 2 ---------- */
+.cs9{display:grid;grid-template-columns:210px 1fr;gap:26px;height:100%}
+.cs9 .nav{display:flex;flex-direction:column;gap:5px}
+.cs9 .ci{display:flex;justify-content:space-between;align-items:baseline;padding:8px 14px;border-radius:10px;cursor:pointer;color:var(--mute);transition:.25s}
+.cs9 .ci b{font-size:20px;font-weight:700}.cs9 .ci span{font-family:var(--num);font-size:15px;color:var(--dim)}
+.cs9 .ci.cur{background:#f3ead8;color:#14100a}.cs9 .ci.cur span{color:#14100a}
+.cs9 .wall{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.cs9 .wh{display:flex;align-items:baseline;gap:18px}
+.cs9 .wh .t{font-size:36px;font-weight:900}.cs9 .wh .d{font-size:20px;color:var(--mute)}
+.cs9 .grid{flex:1;display:grid;grid-template-columns:1.55fr repeat(4,1fr);grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.cs9 .cv{position:relative;overflow:hidden;border-radius:10px;background:#000;cursor:pointer;min-height:0}
+.cs9 .cv.big{grid-row:span 2}
+.cs9 .cv video,.cs9 .cv .m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:center/cover}
+.cs9 .cv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
+.cs9 .cv:hover{outline:3px solid #fff;outline-offset:-3px}
+.cs9 .lk{position:absolute;left:10px;bottom:8px;z-index:2;display:flex;align-items:center;gap:6px;color:#fff;font-weight:700;font-size:17px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.cs9 .cv.big .lk{font-size:22px;left:16px;bottom:14px}
+.cs9 .lk svg{width:20px;height:20px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}.cs9 .cv.big .lk svg{width:26px;height:26px}
+.cs9 .tg{position:absolute;left:8px;top:8px;z-index:2;font-style:normal;font-size:13px;color:#fff;background:rgba(20,20,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);padding:2px 9px;border-radius:99px}
+
+/* ---------- 一句话页：浅色纸面 + 上下胶卷 + 宋体 ---------- */
+.st9{position:absolute;inset:0;background:#f3efe6;overflow:hidden}
+.st9 .ft{position:absolute;left:0;top:-4%;width:100%;pointer-events:none}
+.st9 .fb{position:absolute;left:0;bottom:-6%;width:100%;pointer-events:none}
+.st9 .tx{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;color:#141210}
+.st9 .k{font-family:var(--mono);font-size:15px;letter-spacing:.32em;color:#8a7a5a;margin-bottom:24px}
+.st9 .ln{font-family:"Songti SC","STSong",serif;font-weight:900;font-size:92px;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:34px;white-space:nowrap}
+.st9.big .ln{font-size:118px}
+.st9 .ln em{font-style:normal;color:#b8860b}
+.st9 .arw{width:150px;height:34px;color:#141210;flex:none}
+.page.bare:has(.st9) .bot .pno{color:#8a7a5a}
+.page.bare:has(.st9) .bot .arr{border-color:#8a7a5a;color:#3a3226}
+.page.bare:has(.st9) .bot .dots i{background:rgba(20,18,16,.15)}
+/* 修正：机器人不被裁、定义条不压图、箭头不压便签 */
+.tk9 .rb{height:auto !important;object-fit:contain !important;left:4%;width:40%}
+.wall9{width:1040px}
+.la9 .def{bottom:-4px}
+.nt8{gap:150px}
+.arr8{left:500px}
