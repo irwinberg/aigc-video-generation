@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>制作包</title>
+<style>
+:root{--ink:#22262b;--mute:#6b7178;--line:#e6e2da;--paper:#f6f3ee;--card:#fff;--acc:#1f6f5c;--acc2:#c47a2c;--done:#e7f4ee;--doneLine:#a9d6c4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{padding:36px 0 22px}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px}
+.vbar .vl{font-size:13px;color:var(--mute);margin-right:2px}
+.vbtn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:3px 14px;font-size:13px;cursor:pointer}
+.vbtn:hover{border-color:var(--acc);color:var(--acc)}
+.vbtn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.vnote{margin:0 0 14px;font-size:13px;color:var(--mute)}
+.vold{background:#fff1e0;border:1px solid #f0c890;color:#8a5a14;border-radius:10px;padding:8px 14px;margin:0 0 14px;font-size:14px}
+.badge{display:inline-block;background:var(--ink);color:#fff;border-radius:20px;padding:2px 12px;font-size:12px;letter-spacing:1px}
+h1{font-size:30px;margin:10px 0 6px;letter-spacing:1px}
+.intro{color:var(--mute);margin:0 0 18px;max-width:820px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 16px;min-width:110px}
+.stat b{display:block;font-size:22px;line-height:1.3}
+.stat span{color:var(--mute);font-size:12px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.how div{background:#fff8ee;border:1px solid #f0dcc0;border-radius:12px;padding:10px 14px;font-size:14px}
+.how b{color:var(--acc2);margin-right:6px}
+nav{position:sticky;top:0;z-index:9;background:rgba(246,243,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap;padding-top:9px;padding-bottom:9px}
+nav a{padding:4px 12px;border-radius:16px;color:var(--ink);text-decoration:none;font-size:13px;border:1px solid transparent}
+nav a:hover{border-color:var(--acc);color:var(--acc)}
+nav .prog{margin-left:auto;font-size:13px;color:var(--mute);padding-left:12px}
+nav .bar{display:inline-block;width:90px;height:6px;border-radius:3px;background:#e2ddd3;vertical-align:middle;margin-left:6px;overflow:hidden}
+nav .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+section{padding:30px 0 6px;scroll-margin-top:52px}
+h2{font-size:21px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 .no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px}
+.lead{color:var(--mute);margin:0 0 16px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h3{margin:0 0 8px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid .card{margin-bottom:0}
+ul.plain{margin:0;padding-left:18px}ul.plain li{margin:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#faf8f4;border-radius:16px;padding:2px 4px 2px 12px;font-size:13px}
+.chip.ro{padding-right:12px}
+.chip button{border:0;background:var(--acc);color:#fff;border-radius:12px;font-size:12px;padding:0 9px;cursor:pointer;line-height:20px}
+.chip.done{background:var(--done);border-color:var(--doneLine)}
+.story{font-size:19px;line-height:1.7;border-left:4px solid var(--acc2);padding:2px 0 2px 16px;margin:0 0 10px}
+.hook{color:var(--acc2);font-weight:600;margin:0 0 14px}
+ol.beats{margin:0 0 4px;padding:0;list-style:none;counter-reset:b;display:grid;gap:8px}
+ol.beats li{counter-increment:b;background:#faf8f4;border-radius:10px;padding:8px 12px 8px 44px;position:relative}
+ol.beats li:before{content:counter(b);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--acc2);color:#fff;font-size:12px;text-align:center;line-height:22px}
+.lines{max-height:520px;overflow:auto;padding-right:6px}
+.lines .sec{margin:14px 0 6px;font-size:12px;color:var(--mute);letter-spacing:2px}
+.lines .sec:first-child{margin-top:0}
+.say{display:flex;gap:10px;margin:6px 0;align-items:flex-start}
+.say .who{flex:0 0 auto;font-size:12px;border-radius:10px;padding:1px 8px;margin-top:3px;background:#e9efe9;color:var(--acc)}
+.say.b .who{background:#f6eadb;color:var(--acc2)}
+.say .txt{background:#faf8f4;border-radius:10px;padding:5px 12px}
+.say.b{flex-direction:row-reverse}.say.b .txt{background:#fff6ea}
+.para{margin:0 0 10px}
+.lab2{display:inline-block;font-size:12px;border-radius:8px;padding:0 8px;margin-right:8px;background:#f6eadb;color:var(--acc2);vertical-align:1px}
+.notes{margin:10px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}
+.notes li{position:relative;padding-left:14px;margin:3px 0}
+.notes li:before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--acc2)}
+.asset .top{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.tag{font-size:12px;border-radius:8px;padding:0 8px;background:var(--ink);color:#fff}
+.tag.g2{background:#5b6b8c}.tag.g3{background:var(--acc2)}
+.asset .nm{font-size:17px;font-weight:700}
+.asset .use{color:var(--mute);font-size:13px}
+.ref{font-size:13px;color:var(--mute);margin:0 0 8px}
+.ref code{background:#f1ede6;border-radius:6px;padding:0 6px;color:var(--ink)}
+.blk{position:relative;border:1px solid var(--line);border-radius:10px;padding:12px 76px 12px 14px;white-space:pre-wrap;word-break:break-word;background:#fdfcfa;font-size:14px;line-height:1.8}
+.blk.done{background:var(--done);border-color:var(--doneLine)}
+.blk .tail{color:#9aa0a6}
+.blk button.cp{position:absolute;top:10px;right:10px;border:0;background:var(--acc);color:#fff;border-radius:8px;padding:3px 12px;font-size:13px;cursor:pointer}
+.blk button.cp:hover{filter:brightness(1.1)}
+.blk.done button.cp{background:#7fb8a3}
+.blk.done:after{content:"已复制";position:absolute;right:12px;bottom:8px;font-size:12px;color:var(--acc)}
+.shots{display:grid;gap:14px}
+.shot{display:grid;grid-template-columns:78px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.shot .side{text-align:center}
+.shot .big{font-size:30px;font-weight:800;line-height:1;color:var(--acc)}
+.shot .sec{display:inline-block;margin-top:8px;font-size:12px;background:var(--ink);color:#fff;border-radius:10px;padding:0 8px}
+.shot .cam{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+.shot h3{margin:0 0 6px;font-size:16px}
+.shot .vo{background:#fff6ea;border-radius:10px;padding:6px 12px;margin:0 0 8px;font-size:14px}
+.shot .vo b{color:var(--acc2);margin-right:4px}
+.shot .chips{margin:0 0 8px}
+.audio .blk{max-height:none}
+.empty{background:#faf8f4;border:1px dashed #d8d2c6;border-radius:14px;padding:16px 20px;color:var(--mute);font-size:14px;margin-bottom:14px}
+.next{background:var(--ink);color:#f3f1ec;border-radius:16px;padding:22px 24px;margin:30px 0 60px}
+.next h3{margin:0 0 10px;color:#fff}
+.next ol{margin:0;padding-left:20px}.next li{margin:4px 0}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:7px 18px;border-radius:18px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+#toast.on{opacity:.94}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.how{grid-template-columns:1fr 1fr}.shot{grid-template-columns:1fr}.shot .side{text-align:left}}
+</style>
+</head>
+<body>
+<header class="wrap" id="hero"></header>
+<nav><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<div id="toast">已复制，去 LibTV 粘贴</div>
+<script id="case" type="application/json">{"versions":[{"label":"第 1 版","time":"12-02 16:55","note":"","case":{"title":"藏在玉里的词语","type":"kepu","intro":"科普讲解型样例。对标《藏在酒里的词语》：跟着一块石头走完它变成玉的一生，路上捡起七个今天还在用的词。","settings":["竖屏 9:16，12 到 13 镜，每镜生成 10 秒。资产图：人物定妆 9:16，三视图 16:9，场景 9:16，道具 1:1。","分镜只写视频提示词：视频节点选“参考图生视频”，把这一镜用到的 @素材 接进去，贴一条提示词直接出视频，不用先出图。","每一镜是一个连续的长镜头，里面两到三段动作，靠走位、推拉和遮挡换画面，不切镜；上一镜的结尾接下一镜的开头。","全片是旁白配音，大冰不对口型，只做动作和表情。","提示词里 @ 后面的是素材名。画布上每个图片节点的名字要和它一模一样，一个字都不能差；复制出来的节点会叫“某某 - 副本”，要改名。","玉的颜色全片统一：和田青白玉，油润，边缘半透明。"],"image_tail":"除了提示词里写明的字，不要其他文字、字幕、水印；不要过曝、高饱和、手游海报风、影楼写真感、塑料皮肤、畸形手指；不要翡翠的翠绿色。","video_tail":"人物五官和服饰保持与参考图一致，玉的颜色和形状不变，画面无闪烁、无变形，画面里的字笔画不变形，不出现提示词以外的文字。","external_assets":["大冰原始照片"],"script":{"story":"跟着一块石头走完它变成玉的一生，路上捡起七个词：理、切磋、琢磨、班、玲珑、瑕疵、完璧归赵。","hook":"“王”字旁其实是“玉”，3 秒说完直接进故事。","beats":["钩子｜“王”字旁其实是“玉”。反常识的一句，3 秒说完，第 3 秒就进故事","铺垫｜一块没人信的石头：卞和抱着璞玉哭了三天三夜。先让观众心疼这块石头，后面它变成宝才有分量","知识点 1｜理：玉工顺着纹路把石头剖开 → 落到今天的词：道理、整理 → 衔接：“剖开，只是开始。”","知识点 2｜切磋琢磨：骨、象牙、玉、石的四道功夫 → 落到今天的词：切磋、琢磨、玉不琢不成器 → 衔接：“说的是玉，也是人。”再看“班”字","知识点 3｜班：一块玉一剖为二 → 落到今天的词：班级、航班 → 衔接：“好玉不光要看，还要听。”","知识点 4｜玲珑：玉佩相碰的那一声 → 落到今天的词：玲珑剔透 → 衔接：“听的是玉，管的是自己。”再看玉上的一点斑","高潮｜瑕：蔺相如靠一个“瑕”字从秦王手里骗回和氏璧，要么给城，要么人和玉一起碎 → 落到今天的词：瑕疵、瑕不掩瑜、完璧归赵","收束｜从没人认的石头到成器，说的不只是玉，是人怎么成器 → 回扣钩子：下次写“王”字旁，记得手里握着的是一块玉"],"lines_label":"口播稿（约 520 字，126 秒）","lines":["钩子：你写的\"王\"字旁，其实是\"玉\"。只是后来，少写了那一点。","理：玉刚出山，裹着一层石皮，叫\"璞\"。卞和抱着这样一块石头，在山下哭了三天三夜，没人信它是宝。直到玉工看准纹路，顺着纹路把它剖开。这个动作，叫\"理\"。顺着纹路想事情，就是\"道理\"；把乱的顺好，就是\"整理\"。","切磋琢磨：剖开只是开始。切、磋、琢、磨，是古人对付骨头、象牙、玉和石头的四道功夫。两个人较量手艺，叫\"切磋\"；一件事翻来覆去地想，叫\"琢磨\"。玉不琢，不成器。说的是玉，也是人。","班：再看\"班\"字：两边各一块玉，中间一把刀。把玉一剖为二，你一半，我一半。分开了，才有一批一批：班级、航班。","玲珑：好玉不光要看，还要听。玉佩相碰，那一声清响，就叫\"玲珑\"。古时君子腰间佩玉，步子一乱，玉声就乱。听的是玉，管的是自己。后来声音没了，意思留了下来：通透精巧的，都叫\"玲珑\"。","瑕疵 · 完璧归赵：玉上的一点斑，叫\"瑕\"；玉的光彩，叫\"瑜\"。\"瑕疵\"是小毛病，\"瑕不掩瑜\"是说，缺点盖不住你的好。蔺相如就靠一个\"瑕\"字，救回了和氏璧。\"璧上有瑕，我指给大王看。\"秦王一松手，他抱着玉退到柱子边：要么给城，要么人和玉一起碎。玉完完整整回了赵国，这就是\"完璧归赵\"。","收束：从一块没人认的石头，到看准纹路，到千琢万磨，到容得下一点瑕。中国人说的不只是玉，是一个人怎么成器。下次再写\"王\"字旁，记得你手里握着的，是一块玉。"],"notes":["切、磋严格说不是治玉（《尔雅》：骨谓之切，象谓之磋，玉谓之琢，石谓之磨），所以口播说的是\"骨头、象牙、玉和石头\"。","\"璧有瑕，请指示王\"出自《史记》；\"理，治玉也\"\"班，分瑞玉\"出自《说文》。","它的词是并列的，这一条多一条主线：玉不琢，不成器。"],"presenter":"大冰"},"assets":[{"group":"人物","name":"古装大冰","title":"① 古装大冰","prompt":"【构图】竖屏 9:16，全身，正面站姿，人物居中，头顶和脚下留出空余。\n【人物】参考图中的男子，保持他的脸、五官、唇上和下巴的短须、体型完全不变；神情沉稳，带一点笑意，皮肤有真实纹理。\n【服饰】换成战国时期的装束：灰米白色交领右衽直裾深衣，宽袖，领口和袖口镶黛青色暗纹宽边，细腻的丝麻质感；黛青色宽腰带，腰间挂一枚圆形白玉佩，配深色丝绦；头发全部束成发髻盘在头顶，横插一支白玉簪；黑色布履。不戴帽子，不戴项链，没有毛领。\n【动作】正面站立，目视镜头，双手自然下垂，站姿松弛。\n【场景】浅灰色纯色背景，没有任何道具和环境。\n【光线】影棚均匀柔光，正面打亮，脸部清晰，没有强烈阴影。\n【色彩】灰米白、黛青，低饱和。\n【风格】真人电影剧照质感，浅景深。","use":"（全片主角，最先定）","ref":["大冰原始照片"],"notes":["垫图：@大冰原始照片，只参考脸和体型，衣服按提示词换成战国深衣。出现在 8 条里，这张不满意后面全要返工。全片不换装。"]},{"group":"人物","name":"大冰","title":"大冰（三视图 · 万能提示词）","prompt":"根据参考图中的人物生成角色设定图，人物的脸、发型、服饰和配饰与参考图完全一致，不增不减。横屏 16:9，纯白背景，影棚均匀柔光。画面左侧约三分之一：人物正面头肩特写，取景到肩部为止，头顶上方留出空余，脸部占比大，五官清晰。画面右侧约三分之二：同一人物的三个全身站姿，从左到右依次是正面、侧面、背面，双臂自然下垂，身高一致，脚在同一水平线，头顶和脚下都留出空余。四个视角里是同一个人，脸、发型、服饰和配饰保持一致。不要文字、标注、边框和多余的道具。","ref":["古装大冰"],"template":true,"notes":["垫图：@古装大冰。出来的三视图命名为\"大冰\"，分镜里写的 @大冰 就是它。提示词里不写任何人物特征，换人只换垫图，提示词一个字不用改。这一张选 16:9，其余都是 9:16。","四个人的定妆图都是正面全身、纯色背景、不拿道具，这样垫图时脸和衣服不会变形。大冰必须再做三视图；蔺相如出现两条，也可以套这条做一张。右图是版式参考。"]},{"group":"人物","name":"玉工","title":"② 玉工","prompt":"【构图】竖屏 9:16，全身，正面站姿，人物居中，头顶和脚下留出空余。\n【人物】古代中国玉工，五十多岁，面容清癯，眼神专注，手指粗糙有茧。\n【服饰】深灰蓝色粗布窄袖短衣，袖口挽起，腰系布围裙，头发束成发髻。\n【动作】正面站立，目视镜头，双手自然下垂。\n【场景】浅灰色纯色背景，没有任何道具和环境。\n【光线】影棚均匀柔光，正面打亮，脸部清晰，没有强烈阴影。\n【色彩】深灰蓝、灰褐，低饱和。\n【风格】真人电影剧照质感，浅景深。","use":"（第 2、5 条）","notes":["其余治玉镜头只拍手，不露脸。坐姿和油灯写在第 5 条里。"]},{"group":"人物","name":"卞和","title":"③ 卞和","prompt":"【构图】竖屏 9:16，全身，正面站姿，人物居中，头顶和脚下留出空余。\n【人物】战国时期楚国老人，六十多岁，清瘦，须发花白凌乱，神情悲怆而倔强。\n【服饰】灰褐色粗麻短衣，衣角磨损，裤脚沾泥，草鞋。\n【动作】正面站立，目视镜头，双手自然下垂，背微驼。\n【场景】浅灰色纯色背景，没有任何道具和环境。\n【光线】影棚均匀柔光，正面打亮，脸部清晰，没有强烈阴影。\n【色彩】灰青、灰褐，低饱和。\n【风格】真人电影剧照质感。","use":"（第 2 条）","notes":["只出现一条，而且是大远景里的小人。定妆图只定脸和衣服，跪坐抱石的姿势写在第 2 条里。"]},{"group":"人物","name":"蔺相如","title":"④ 蔺相如","prompt":"【构图】竖屏 9:16，全身，正面站姿，人物居中，头顶和脚下留出空余。\n【人物】战国时期赵国使臣，三十五岁上下，面容清朗，眉目坚毅，短须，目光沉着。\n【服饰】深青色战国宽袖深衣，暗纹，黑色腰带，束发戴冠。\n【动作】正面站立，目视镜头，双手自然下垂，站姿挺直。\n【场景】浅灰色纯色背景，没有任何道具和环境。\n【光线】影棚均匀柔光，正面打亮，脸部清晰，没有强烈阴影。\n【色彩】深青、黑，低饱和。\n【风格】真人电影剧照质感，明暗对比强。","use":"（第 10、11 条）","notes":["全片高潮的主角。玉璧和大殿在分镜里再加，定妆图里不拿东西。秦王不单独做人物，第 10 条只拍他举着玉璧的手。"]},{"group":"场景","name":"玉作坊","title":"① 玉作坊","prompt":"【构图】竖屏 9:16，平视，前景木案占下三分之一，中景是砣机，后景是木格窗。\n【场景】古代治玉作坊：木案上有一块带石皮的璞玉、一只盛水的陶盆、几件半成品玉器和一把小铜勺；一架脚踏砣机，木架上装着圆形砣轮；墙边木架上摆着玉料。\n【光线】一束天光从木格窗斜射进来，空气里有细微浮尘，室内其余偏暗但有层次。\n【色彩】深木色、雾灰青，玉料是画面里最亮最干净的颜色。\n【风格】真人电影剧照质感，浅景深。\n【不要】空影棚、舞台感、红棕色大背景、杂乱道具、人物。","use":"（主场景）","notes":["对标片是暗红棕空影棚，这里换成有窗、有纵深的作坊，这是画面升级的关键。"]},{"group":"场景","name":"荆山脚下","title":"② 荆山脚下","prompt":"【构图】竖屏 9:16，大远景，山体占画面上三分之二，下方是乱石坡地。\n【场景】中国南方的青灰色大山，山腰缠着云雾，山脚是湿漉漉的乱石地和几丛枯草，细雨。\n【光线】阴天，云缝里漏下一缕微弱的光，落在山脚一小块地面上。\n【色彩】灰青、灰褐、雾白，低饱和。\n【风格】真人电影剧照质感，有空气透视。\n【不要】人物、建筑、鲜艳的绿色。","use":"（第 2 条）"},{"group":"场景","name":"秦宫大殿","title":"③ 秦宫大殿","prompt":"【构图】竖屏 9:16，平视，中央是通向高台王座的台阶，两侧各一排粗大的黑色殿柱。\n【场景】战国秦国宫殿内部，空旷高大，黑色殿柱，青铜灯架上点着火，高台上是王座和黑色屏风，地面是深色石板。\n【光线】整体昏暗，青铜灯的暖光星星点点，高处一扇天窗投下一束斜光，落在殿柱旁的地面上。\n【色彩】黑、暗红、暗金，低饱和。\n【风格】真人电影剧照质感，明暗对比强，有烟尘。\n【不要】人物、明亮的大场面、红色灯笼、唐代风格的彩绘。","use":"（第 10、11 条）","notes":["长廊只在第 7、8 条用，不单独做场景，直接写在提示词里。"]},{"group":"道具","name":"璞玉","title":"① 璞玉","prompt":"【构图】正方形 1:1，画面里只有这一件道具，完整居中，四周留白，约占画面三分之二。\n【主体】一块未经加工的天然石头，拳头大小，不规则的卵石形，像从河滩捡来的普通石头。\n【表面】整块表面都是灰褐色的粗糙石皮，哑光，有风化的凹坑和细小裂纹；只在一处石皮剥落，露出指甲盖大的一小块青白色。\n【背景】纯白色背景。\n【光线】影棚均匀柔光，物体下方只有极淡的接触阴影。\n【风格】产品摄影，质感真实，细节清晰。\n【不要】圆环、圆孔、雕刻、花纹、抛光和任何加工痕迹；不要玉器、玉璧、玉环、首饰；不要手、桌面、布料、窗户、环境和其他物品。"},{"group":"道具","name":"切开的璞玉","title":"② 切开的璞玉","prompt":"【构图】正方形 1:1，画面里只有这一件道具，完整居中，四周留白，约占画面三分之二。\n【主体】一块被从中间剖开的天然石头，分成两半并排摆放，断面朝向镜头，两半都是不规则的石块形状。\n【表面】外圈是一层灰褐色的粗糙石皮；断面内部是青白色的和田玉质地，有水波一样流动的天然纹路，断面平整湿润。\n【背景】纯白色背景。\n【光线】影棚均匀柔光，物体下方只有极淡的接触阴影。\n【风格】产品摄影，质感真实，细节清晰。\n【不要】圆环、圆孔、雕刻、花纹和成品玉器；不要手、桌面、布料、窗户、环境和其他物品。"},{"group":"道具","name":"玉璧","title":"③ 玉璧","prompt":"【构图】正方形 1:1，画面里只有这一件道具，正面朝向镜头，完整居中，四周留白，约占画面三分之二。\n【主体】一枚圆形和田青白玉璧，中间有圆孔，外径约一个手掌宽。\n【表面】表面有细密整齐的谷纹，油润，边缘半透明，透光处微微发亮。\n【背景】纯白色背景。\n【光线】影棚均匀柔光，物体下方只有极淡的接触阴影。\n【风格】产品摄影，质感真实，细节清晰。\n【不要】翡翠的翠绿色、裂纹、金属镶边；不要手、桌面、布料、窗户、环境和其他物品。","use":"（和氏璧，最重要的道具）","notes":["出现在 6 条里，和大冰一样要先定稿。道具图只定样子，光线和环境在分镜里再加。"]},{"group":"道具","name":"玉佩组","title":"④ 玉佩组","prompt":"【构图】正方形 1:1，画面里只有这一件道具，竖直悬挂展开，完整居中，四周留白，约占画面三分之二。\n【主体】一串白玉组佩，由一枚弧形玉珩、两枚玉璜和几颗小玉珠用浅灰色丝绳串成，玉片之间留有空隙。\n【表面】青白玉，油润，边缘半透明，丝绳是细密的丝质。\n【背景】纯白色背景。\n【光线】影棚均匀柔光，物体下方只有极淡的接触阴影。\n【风格】产品摄影，质感真实，细节清晰。\n【不要】翡翠的翠绿色、金属挂件、流苏；不要手、桌面、布料、窗户、环境和其他物品。","use":"（第 7、8 条）"}],"audio":[{"title":"上半段（60 秒）","prompt":"一条完整的音频：旁白配音和背景音乐一起生成。\n【音色】中年男声，三十五到四十岁，嗓音温厚有磁性，带一点沙哑的颗粒感，像一个走过很多地方的人，坐在火塘边给朋友讲故事。语速中等偏慢，吐字清楚，句尾自然下沉，不拖腔。语气平和笃定，带一点笑意。普通话标准，不要播音腔，不要朗诵腔，不要夸张的情绪起伏。\n【配乐】纯音乐，无人声。中国风纪录片配乐。古琴主奏，洞箫点缀，轻柔的弦乐铺底，偶尔有清脆的玉磬声。慢速，每分钟 70 拍左右。安静，温润，悠远，有留白。情绪平稳，起伏不大，音量压在旁白下面，大约是人声的三分之一，不盖过人声。\n【时间表】\n0–3 秒：你写的\"王\"字旁，其实是\"玉\"。\n3–6 秒：只是后来，少写了那一点。\n6–10 秒：玉刚出山，裹着一层石皮，叫\"璞\"。\n10–12 秒：卞和抱着这样一块石头，\n12–16 秒：在山下哭了三天三夜，没人信它是宝。\n16–20 秒：直到玉工看准纹路，顺着纹路把它剖开。\n20–23 秒：这个动作，叫\"理\"。\n23–28 秒：顺着纹路想事情，就是\"道理\"；把乱的顺好，就是\"整理\"。\n28–30 秒：剖开，只是开始。\n30–37 秒：切、磋、琢、磨，是古人对付骨头、象牙、玉和石头的四道功夫。\n37–40 秒：两个人较量手艺，叫\"切磋\"。\n40–44 秒：一件事翻来覆去地想，叫\"琢磨\"。\n44–47 秒：玉不琢，不成器。\n47–50 秒：说的是玉，也是人。\n50–54 秒：再看\"班\"字：两边各一块玉，中间一把刀。\n54–57 秒：把玉一剖为二，你一半，我一半。\n57–60 秒：分开了，才有一批一批：班级、航班。","notes":["全片 126 秒，超过一条音频 2 分钟的上限，所以拆成两条；两条的音色和配乐写法一模一样。上半段对第 1 到 6 镜，下半段对第 7 到 13 镜。"]},{"title":"下半段（66 秒）","prompt":"一条完整的音频：旁白配音和背景音乐一起生成。\n【音色】中年男声，三十五到四十岁，嗓音温厚有磁性，带一点沙哑的颗粒感，像一个走过很多地方的人，坐在火塘边给朋友讲故事。语速中等偏慢，吐字清楚，句尾自然下沉，不拖腔。语气平和笃定，带一点笑意。普通话标准，不要播音腔，不要朗诵腔，不要夸张的情绪起伏。\n【配乐】纯音乐，无人声。中国风纪录片配乐。古琴主奏，洞箫点缀，轻柔的弦乐铺底，偶尔有清脆的玉磬声。慢速，每分钟 70 拍左右。安静，温润，悠远，有留白。情绪平稳，起伏不大，音量压在旁白下面，大约是人声的三分之一，不盖过人声。\n【时间表】\n0–2 秒：好玉不光要看，还要听。\n2–5 秒：玉佩相碰，那一声清响，就叫\"玲珑\"。\n5–10 秒：古时君子腰间佩玉，步子一乱，玉声就乱。\n10–13 秒：听的是玉，管的是自己。\n13–16 秒：后来声音没了，意思留了下来：\n16–20 秒：通透精巧的，都叫\"玲珑\"。\n20–22 秒：玉上的一点斑，叫\"瑕\"；\n22–25 秒：玉的光彩，叫\"瑜\"。\n25–30 秒：\"瑕疵\"是小毛病，\"瑕不掩瑜\"是说，缺点盖不住你的好。\n30–34 秒：蔺相如就靠一个\"瑕\"字，救回了和氏璧。\n34–38 秒：\"璧上有瑕，我指给大王看。\"\n38–40 秒：（停顿）\n40–46 秒：秦王一松手，他抱着玉退到柱子边：要么给城，要么人和玉一起碎。\n46–50 秒：玉完完整整回了赵国，这就是\"完璧归赵\"。\n50–56 秒：从一块没人认的石头，到看准纹路，到千琢万磨，到容得下一点瑕。\n56–60 秒：中国人说的不只是玉，是一个人怎么成器。\n60–65 秒：下次再写\"王\"字旁，记得你手里握着的，是一块玉。\n65–66 秒：（停顿）","notes":["下半段的秒数从 0 重新开始。","生成后听一遍这几个字读得对不对：璞（pú）、卞和（biàn hé）、磋（cuō）、瑕（xiá）、瑜（yú）、蔺相如（lìn）、璧（bì）。"]}],"shots":[{"no":1,"title":"\"王\"字旁其实是玉","seconds":10,"voiceover":"你写的\"王\"字旁，其实是\"玉\"。只是后来，少写了那一点。玉刚出山，裹着一层石皮，叫\"璞\"。","prompt":"【开场画面】@大冰 站在@玉作坊 里，胸上近景，正面看镜头，右手举着一支毛笔，笔尖朝上。窗光从左侧打亮脸颊。画面上方留白处浮着白玉质感的立体楷体大字\"王\"，表面温润，边缘半透明，背后透出暖金色光，笔画准确完整。电影剧照质感，浅景深。\n【0–3 秒】@大冰 看着镜头摇头一笑，用笔尖朝上方一点，\"王\"字的右下角亮起一个光点。\n【3–6 秒】@大冰 放下笔，转身走向@玉作坊 木案的另一头，镜头跟着他横移，掠过木格窗的光。\n【6–10 秒】@大冰 从案上捧起@璞玉，举到窗光里；镜头一路推近，直到@璞玉 占满画面。\n【节奏】一个连续的长镜头，不切镜，动作一个接一个不停顿，靠人物走位和镜头运动换画面。","notes":["画面里的字：王（开头 3 秒）。","接下一条：结尾停在石头特写，下一条从抱着的石头开始。"]},{"no":2,"title":"没人信的石头","seconds":10,"voiceover":"卞和抱着这样一块石头，在山下哭了三天三夜，没人信它是宝。直到玉工看准纹路，顺着纹路把它剖开。","prompt":"【开场画面】雨中近景，@卞和 的双手把@璞玉 紧紧抱在胸前，雨水顺着石面流下，能看到他的衣襟。画面上方留白处浮着白玉质感的立体楷体大字\"璞\"，表面温润，边缘半透明，背后透出暖金色光，笔画准确完整。低饱和灰青色调，电影剧照质感。\n【0–3 秒】雨水流过@璞玉，@卞和 的手把它抱得更紧。\n【3–7 秒】镜头向后拉远并升高，露出跪坐在乱石地上的@卞和，肩膀因哭泣起伏，再露出他身后的@荆山脚下。\n【7–10 秒】雨雾漫过镜头，把画面遮成一片灰白；雾散开，@璞玉 已经放在@玉作坊 的木案上，@玉工 的双手按住它，指腹抚过石皮找纹路。\n【节奏】一个连续的长镜头，不切镜，动作一个接一个不停顿，靠人物走位和镜头运动换画面。","notes":["画面里的字：璞（开头）。","接下一条：结尾是木案上的石头，下一条从这块石头裂开开始。用雨雾遮住镜头来换场景。"]},{"no":3,"title":"理","seconds":10,"voiceover":"这个动作，叫\"理\"。顺着纹路想事情，就是\"道理\"；把乱的顺好，就是\"整理\"。剖开，只是开始。","prompt":"【开场画面】微距，@玉作坊 的木案上放着@璞玉，@璞玉 正中有一道竖直的裂缝，裂缝里透出青白色的柔光，石面上有水流过。侧面窗光，背景虚化。画面上方留白处浮着白玉质感的立体楷体大字\"理\"，表面温润，边缘半透明，背后透出暖金色光，笔画准确完整。电影质感。\n【0–3 秒】裂缝变宽，@璞玉 向两边分开，变成@切开的璞玉，露出青白色的断面和水波一样的纹路，水珠沿断面滑落。\n【3–7 秒】@大冰 的手伸入画面，指尖顺着纹路慢慢划过，镜头跟着指尖平移。\n【7–10 秒】镜头顺着手臂上摇到@大冰 的脸，他抬眼看镜头，托起@切开的璞玉，转身走向一旁的砣机。\n【节奏】一个连续的长镜头，不切镜，动作一个接一个不停顿，靠人物走位和镜头运动换画面。","notes":["画面里的字：理（开头）。","接下一条：结尾他拿着玉料走向砣机，下一条从工具案开始。"]},{"no":4,"title":"切磋琢磨","seconds":10,"voiceover":"切、磋、琢、磨，是古人对付骨头、象牙、玉和石头的四道功夫。两个人较量手艺，叫\"切磋\"。","prompt":"【开场画面】近景，@玉作坊 的长木案最左端，一双挽着粗布袖口的手正用青铜小锯锯一段白色兽骨，骨屑飞起；木案向画面右侧延伸出去。侧面窗光。画面上方三分之一的留白处浮着白玉质感的立体楷体大字\"切磋琢磨\"，表面温润，边缘半透明，背后透出暖金色光，笔画准确完整。电影质感。\n【0–2 秒】大字\"切磋琢磨\"慢慢淡出；镜头沿着@玉作坊 的长木案从左向右匀速横移，经过第一双手：青铜小锯来回锯开白色兽骨，这双手正上方浮现一个米白色细楷小字\"切\"。\n【2–4 秒】\"切\"字淡出，镜头经过第二双手：用粗锉来回锉一段淡黄色象牙料，手的正上方浮现小字\"磋\"。\n【4–6 秒】\"磋\"字淡出，镜头经过第三双手：把@切开的璞玉 抵在转动的砣轮上琢纹，细细的水花溅起，手的正上方浮现小字\"琢\"。\n【6–7 秒】\"琢\"字淡出，镜头经过第四双手：拿着@玉璧 在湿磨石上画圈打磨，手的正上方浮现小字\"磨\"；一路上窗光渐渐变暗。\n【7–10 秒】\"磨\"字淡出，横移到案尾，这里点着一盏油灯，@玉工 的手举着@玉璧，旁边另一只手举着一枚小玉环，两件并排比着，镜头停住，画面里不再有字。\n【节奏】一个连续的长镜头，不切镜，动作一个接一个不停顿，靠镜头横移换画面。","notes":["画面里的字：开头大字\"切磋琢磨\"在上方留白，2 秒内淡出；之后\"切\"\"磋\"\"琢\"\"磨\"四个小字依次出现在每双手的正上方，跟着手走，前一个淡出后一个才出现，和旁白念到这个字的时间对上。","接下一条：结尾是油灯下举着的玉器，下一条从玉工在灯下端详玉璧开始。"]},{"no":5,"title":"琢磨","seconds":10,"voiceover":"一件事翻来覆去地想，叫\"琢磨\"。玉不琢，不成器。说的是玉，也是人。","prompt":"【开场画面】夜晚，油灯下，@玉工 近景，正面微侧，把没做完的@玉璧 举到眼前端详，眉头微皱。油灯的暖光只照亮他的脸、手和玉，背景偏暗。画面上方留白处浮着白玉质感的立体楷体大字\"琢磨\"，表面温润，边缘半透明，背后透出暖金色光，笔画准确完整。电影剧照质感。\n【0–3 秒】@玉工 把@玉璧 翻过来又翻回去，凑近细看。\n【3–6 秒】@玉工 把@玉璧 浸进手边的水盆，镜头跟着下移到水面，水波荡开，盖住整个画面。\n【6–10 秒】@玉璧 从水里被提起，镜头跟着上移，提着它的人换成了@大冰，天已经亮了，背景是@玉作坊 的木格窗；@大冰 把@玉璧 举到窗光里，玉通体透光，水珠滴落。\n【节奏】一个连续的长镜头，不切镜，动作一个接一个不停顿，靠人物走位和镜头运动换画面。","notes":["画面里的字：琢磨（开头）。","接下一条：用水面盖住镜头，从夜里换到白天、从玉工换到大冰。结尾是大冰的手。"]},{"no":6,"title":"班","seconds":10,"voiceover":"再看\"班\"字：两边各一块玉，中间一把刀。把玉一剖为二，你一半，我一半。分开了，才有一批一批：班级、航班。","prompt":"【开场画面】微距，@大冰 的两只手各拿半块青白色的弧形玉璜，两块玉在画面中央相距一指宽，断口相对，纹路可以对上。背景是@玉作坊 的虚化柔光。画面上方留白处浮着白玉质感的立体楷体大字\"班\"，表面温润，边缘半透明，背后透出暖金色光，笔画准确完整。电影质感。\n【0–3 秒】@大冰 的两只手靠拢，两半玉在中央对上，严丝合缝，接缝处闪过一线光。\n【3–6 秒】两半玉又分开，@大冰 把左手那一半递向画面一侧，另一个人的手伸进来接走，镜头跟着这半块玉横移。\n【6–10 秒】镜头摇回@大冰，他把留下的那一半系到腰间的@玉佩组 上，低头看了一眼。\n【节奏】一个连续的长镜头，不切镜，动作一个接一个不停顿，靠人物走位和镜头运动换画面。","notes":["画面里的字：班（开头）。","接下一条：结尾停在他腰间的玉佩组，下一条从玉佩相碰开始。"]},{"no":7,"title":"听玉","seconds":10,"voiceover":"好玉不光要看，还要听。玉佩相碰，那一声清响，就叫\"玲珑\"。古时君子腰间佩玉，步子一乱，玉声就乱。","prompt":"【开场画面】微距，@大冰 腰间挂着@玉佩组，其中两片玉相距极近，即将相碰，丝绳绷直。背后逆光，玉片边缘发亮，背景是衣料的虚化。画面上方留白处浮着白玉质感的立体楷体大字\"玲珑\"，表面温润，边缘半透明，背后透出暖金色光，笔画准确完整。电影质感。\n【0–2 秒】@玉佩组 的两片玉相碰又弹开，轻轻震颤。\n【2–5 秒】镜头拉开并上摇到@大冰 的侧脸，他用指尖拨了一下@玉佩组，迈步向前走。\n【5–10 秒】镜头降到腰部高度跟拍，@大冰 走出@玉作坊 的门，走进木构长廊，@玉佩组 随步伐有节奏地摆动，廊柱的影子一道道掠过衣摆；最后几步他脚步变快，@玉佩组 乱晃相撞。\n【节奏】一个连续的长镜头，不切镜，动作一个接一个不停顿，靠人物走位和镜头运动换画面。","notes":["画面里的字：玲珑（开头）。这里要配真实的玉碰声，音乐压低。","接下一条：结尾是乱晃的玉佩，下一条从他按住玉佩站定开始。"]},{"no":8,"title":"玲珑剔透","seconds":10,"voiceover":"听的是玉，管的是自己。后来声音没了，意思留了下来：通透精巧的，都叫\"玲珑\"。","prompt":"【开场画面】@大冰 站在木构长廊里，膝上中景，一只手按住腰间的@玉佩组，抬头看向前方，神情安静。长廊是一排深色木柱和青石板地面，廊外是薄雾和竹影，清晨侧光。电影剧照质感，浅景深。\n【0–3 秒】@大冰 按着@玉佩组 站定，玉佩慢慢静下来，他缓缓呼出一口气。\n【3–6 秒】@大冰 从袖中取出一枚核桃大小的白玉镂空球托在掌心，镜头推近到掌心，光穿过镂空，细碎的光斑在掌心移动。\n【6–10 秒】@大冰 把玉球举到眼前对着光，镜头跟着上移，透过镂空看到他的眼睛，再继续向前推，穿过镂空，画面被暖光充满。\n【节奏】一个连续的长镜头，不切镜，动作一个接一个不停顿，靠人物走位和镜头运动换画面。","notes":["这一条不放字。","接下一条：结尾画面被暖光充满，下一条从逆光的玉面开始。"]},{"no":9,"title":"瑕不掩瑜","seconds":10,"voiceover":"玉上的一点斑，叫\"瑕\"；玉的光彩，叫\"瑜\"。\"瑕疵\"是小毛病，\"瑕不掩瑜\"是说，缺点盖不住你的好。","prompt":"【开场画面】微距，@玉璧 的局部，逆光通透，玉面上有一粒米粒大的红褐色小斑点，斑点在焦点上，周围的玉莹润发亮。背后是窗光。画面上方留白处浮着白玉质感的立体楷体大字\"瑕\"，表面温润，边缘半透明，背后透出暖金色光，笔画准确完整。电影质感。\n【0–3 秒】焦点停在@玉璧 的小斑点上，一道光掠过玉面。\n【3–6 秒】镜头缓缓拉远，整枚@玉璧 通体莹亮，那粒斑点变得不起眼；露出举着它对光的@大冰，身后是@玉作坊 的木格窗，透过@玉璧 中间的圆孔能看到他的一只眼睛。\n【6–10 秒】@大冰 放低@玉璧 微笑，再把@玉璧 正对镜头举起；镜头向中间的圆孔推进，穿了过去。\n【节奏】一个连续的长镜头，不切镜，动作一个接一个不停顿，靠人物走位和镜头运动换画面。","notes":["画面里的字：瑕（开头）。","接下一条：镜头穿过玉璧的圆孔，下一条从秦宫里举着的玉璧开始。"]},{"no":10,"title":"指瑕","seconds":10,"voiceover":"蔺相如就靠一个\"瑕\"字，救回了和氏璧。\"璧上有瑕，我指给大王看。\"","prompt":"【开场画面】@秦宫大殿 里，近景，一只从黑色宽袖里伸出的手高举着@玉璧，对着青铜灯的火光，不露脸。后景是虚化的王座和点点灯火。电影剧照质感，明暗对比强。\n【0–3 秒】那只黑袖的手缓缓转动@玉璧，火光在玉面上流动。\n【3–7 秒】镜头从@玉璧 向下摇，越过@秦宫大殿 的台阶，落到阶下的@蔺相如 身上；@蔺相如 目光沉着，上前一步，伸出一只手，掌心向上，嘴唇微动说了一句话。\n【7–10 秒】@玉璧 从画面上方递下来，落进@蔺相如 手里；他双手捧住，向后退了一步。\n【节奏】一个连续的长镜头，不切镜，动作一个接一个不停顿，靠人物走位和镜头运动换画面。","notes":["这一条不放字。","接下一条：结尾他捧着玉璧后退，下一条从他背靠柱子举起玉璧开始。"]},{"no":11,"title":"完璧归赵","seconds":10,"voiceover":"秦王一松手，他抱着玉退到柱子边：要么给城，要么人和玉一起碎。玉完完整整回了赵国，这就是\"完璧归赵\"。","prompt":"【开场画面】@秦宫大殿 里，全身，低机位仰拍。@蔺相如 背靠粗大的黑色殿柱，双手把@玉璧 高高举过头顶，怒目圆睁，须发扬起，衣袖鼓荡。高处一束斜光只打在他和@玉璧 上，@玉璧 通体发亮，周围沉在黑暗里。画面上方留白处浮着白玉质感的立体楷体大字\"完璧归赵\"，表面温润，边缘半透明，背后透出暖金色光，笔画准确完整。电影剧照质感，明暗对比强烈。\n【0–4 秒】@蔺相如 把@玉璧 举得更高，作势要砸向柱子，衣袖鼓荡，烟尘翻动；镜头缓缓推到他怒目的脸。\n【4–7 秒】@蔺相如 把@玉璧 收进怀里，转身大步走向@秦宫大殿 的殿门，镜头跟在他身后，殿门外的晨光越来越亮。\n【7–10 秒】@蔺相如 跨出殿门，画面被晨光淹成一片白；白光里显出晨雾中的关隘，一骑快马远去。\n【节奏】一个连续的长镜头，不切镜，动作一个接一个不停顿，靠人物走位和镜头运动换画面。","notes":["画面里的字：完璧归赵（开头）。全片高潮，值得多抽几次。","接下一条：结尾是一片晨光，下一条从作坊窗口的晨光开始。"]},{"no":12,"title":"成器","seconds":10,"voiceover":"从一块没人认的石头，到看准纹路，到千琢万磨，到容得下一点瑕。中国人说的不只是玉，是一个人怎么成器。","prompt":"【开场画面】@玉作坊 里，清晨，木格窗透进很亮的晨光。近景，长木案的最左端放着 @璞玉，木案向画面右侧延伸，往右依次摆着 @切开的璞玉、一块琢到一半的青白玉料、@玉璧。焦点在 @璞玉 上，后面的几件由近到远渐渐虚化。电影剧照质感，浅景深。\n【0–6 秒】镜头沿着长木案从左向右匀速横移，依次经过 @璞玉、@切开的璞玉、琢到一半的玉料，最后停在 @玉璧 上，推近到玉面上那一粒红褐色的小斑点。\n【6–10 秒】@大冰 的手伸进画面，拿起 @玉璧；镜头顺着他的手臂上摇到他的脸，他低头看了看 @玉璧，再抬眼看向镜头。\n【节奏】一个连续的长镜头，不切镜，动作一个接一个不停顿，靠人物走位和镜头运动换画面。","notes":["这一条不放字。一张长案把玉的四个样子摆成一排，镜头走一遍就是它的一生。","接下一条：结尾 @大冰 拿着 @玉璧 看镜头，下一条他把 @玉璧 托到镜头前。"]},{"no":13,"title":"结尾","seconds":10,"voiceover":"下次再写\"王\"字旁，记得你手里握着的，是一块玉。","prompt":"【开场画面】@大冰 站在@玉作坊 里，半身，正面看镜头，双手托着@玉璧 送到镜头前，@玉璧 在前景占画面中部并且清晰，他的脸在后景略虚，带着笑。窗光从背后打来，@玉璧 透光发亮。画面上方留白处浮着白玉质感的立体楷体大字\"玉\"，表面温润，边缘半透明，背后透出暖金色光，笔画准确完整。电影剧照质感，浅景深。\n【0–3 秒】焦点从@大冰 的脸移到前景的@玉璧，@大冰 把@玉璧 向前托近一点。\n【3–6 秒】@玉璧 越来越亮，背景渐渐柔化。\n【6–10 秒】画面保持，光慢慢收暗。\n【运镜】固定。\n【字】\"玉\"全程清晰稳定，笔画不变形。","notes":["画面里的字：玉。只用前 6 秒。"]}],"finish":{"steps":["13 条视频按顺序接起来就行，不用剪。","两条音频接在一起铺在下面，音频里已经带了配乐，不用再加音乐。","高潮对位：音乐最强点对准第 11 镜。"],"checks":["@大冰 的脸和衣服全片是否一致","@玉璧 的颜色全片是否一致","画面里的字笔画是否有错"],"cover":{"title":"封面（9:16）","prompt":"短视频封面。@大冰 站在 @玉作坊 里，膝上中景，正面看镜头，神情沉稳，带一点笑意，双手在胸前托着 @玉璧。@玉璧 逆着窗光通体透亮，是画面里最亮的地方。人物在画面中下部，上方三分之一是干净的暗色背景，用来放标题。标题在上方居中，分两行，第一行\"藏在玉里\"，第二行\"的词语\"，白玉质感的立体楷体大字，表面温润，边缘半透明，背后透出暖金色光，笔画准确完整。标题下面一行小字\"王字旁，其实是玉\"，米白色细宋体。木格窗的光从左侧斜入，背景压暗虚化，整体雾灰青色调，只有玉和窗光带暖金。电影海报质感，浅景深。不要其他文字、水印、边框和印章。","notes":["封面上一共 15 个字，出图后逐个检查笔画，写错就重抽。","画面最下面五分之一别放重要的东西，发布后会被标题和按钮挡住。","也可以不重新生成：从第 13 条视频里截一帧 @大冰 托着 @玉璧 的画面，垫进去只加标题。"]}}}}]}</script>
+<script>
+var TYPE = {kepu:'科普讲解型', interview:'专访型'};
+function esc(s){return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var K = 0;
+function blk(text, tail){
+  return '<div class="blk" data-k="' + (K++) + '"><span class="t">' + esc(text) +
+    (tail ? '<span class="tail">\n' + esc(tail) + '</span>' : '') + '</span><button class="cp">复制</button></div>';
+}
+function notes(ns){return (ns && ns.length) ? '<ul class="notes">' + ns.map(function(x){return '<li>' + esc(x) + '</li>';}).join('') + '</ul>' : '';}
+function ats(s){var m = String(s).match(/@([^\s，。；、：！？（）()《》「」【】"“”‘’']+)/g) || []; var out = [];
+  m.forEach(function(x){x = x.slice(1); if(out.indexOf(x) < 0) out.push(x);}); return out;}
+function chipsRO(list){return '<div class="chips">' + list.map(function(n){return '<span class="chip ro">@' + esc(n) + '</span>';}).join('') + '</div>';}
+function chipsCopy(list){return '<div class="chips">' + list.map(function(n){return '<span class="chip">' + esc(n) + '<button class="nmcp" data-n="' + esc(n) + '">复制</button></span>';}).join('') + '</div>';}
+function sec(id, no, title, lead, body){
+  return '<section id="' + id + '"><h2><span class="no">' + no + '</span>' + esc(title) + '</h2>' + (lead ? '<p class="lead">' + esc(lead) + '</p>' : '') + body + '</section>';
+}
+function empty(t){return '<div class="empty">' + esc(t) + '</div>';}
+function renderLines(lines, dialog){
+  var first = null, h = '';
+  (lines || []).forEach(function(x){
+    var s = String(x);
+    if(/^【[^】]+】$/.test(s)){h += '<div class="sec">' + esc(s.slice(1, -1)) + '</div>'; return;}
+    var m = s.match(/^([^：“"]{1,10})：([\s\S]*)$/);
+    if(m && !dialog && m[1].length <= 8){h += '<p class="para"><span class="lab2">' + esc(m[1]) + '</span>' + esc(m[2]) + '</p>'; return;}
+    if(m && dialog && m[1].length <= 10 && !/^[“"]/.test(s)){
+      var who = m[1].replace(/（.*?）/g, '');
+      if(first === null) first = who;
+      h += '<div class="say' + (who === first ? '' : ' b') + '"><span class="who">' + esc(m[1]) + '</span><span class="txt">' + esc(m[2]) + '</span></div>';
+    } else h += '<p class="para">' + esc(s) + '</p>';
+  });
+  return h;
+}
+
+var DATA = (typeof document === 'undefined') ? null : JSON.parse(document.getElementById('case').textContent);
+var V = !DATA ? [] : (DATA.versions ? DATA.versions : [{label: '第 1 版', time: '', note: '', 'case': DATA}]);
+var CUR = V.length - 1, done = {}, key = '';
+function verBar(vi){
+  if(V.length < 2) return '';
+  var h = '<div class="vbar"><span class="vl">版本</span>';
+  V.forEach(function(v, i){h += '<button class="vbtn' + (i === vi ? ' on' : '') + '" data-v="' + i + '">' + esc(v.label) + (i === V.length - 1 ? '（最新）' : '') + '</button>';});
+  var v = V[vi];
+  h += '</div><p class="vnote">' + esc(v.label) + (v.time ? ' · ' + esc(v.time) : '') + (v.note ? '：' + esc(v.note) : '') + '</p>';
+  if(vi !== V.length - 1) h += '<div class="vold">你正在看旧版本（' + esc(v.label) + '）。最新的是' + esc(V[V.length - 1].label) + '，做片子请用最新版。</div>';
+  return h;
+}
+function render(vi){
+  CUR = vi; K = 0;
+  var c = V[vi]['case'];
+  var it = c.image_tail || '', vt = c.video_tail || '';
+  var assets = c.assets || [], shots = c.shots || [], audio = c.audio || [], fin = c.finish || {};
+  var names = (c.external_assets || []).concat(assets.map(function(a){return a.name;}));
+  var total = shots.reduce(function(t, s){return t + (s.seconds || 0);}, 0);
+  document.title = c.title + ' 制作包';
+
+  // ---- 顶部 ----
+  var hero = '<span class="badge">' + esc(TYPE[c.type] || '制作包') + '</span><h1>《' + esc(c.title) + '》制作包</h1>' +
+    '<p class="intro">' + esc(c.intro || '') + '</p><div class="stats">' +
+    '<div class="stat"><b>' + shots.length + '</b><span>个分镜</span></div>' +
+    '<div class="stat"><b>' + total + ' 秒</b><span>镜头合计（生成时长）</span></div>' +
+    '<div class="stat"><b>' + names.length + '</b><span>个素材（画布节点）</span></div>' +
+    '<div class="stat"><b>' + audio.length + '</b><span>条音频（配音 + 配乐）</span></div></div>' +
+    '<div class="how"><div><b>①</b>从上往下做，一节一节来</div><div><b>②</b>点绿色“复制”，整段一次复制走</div>' +
+    '<div><b>③</b>到 LibTV 对应节点里粘贴、生成</div><div><b>④</b>复制过的框会变绿，下次打开还记得</div></div>';
+  document.getElementById('hero').innerHTML = verBar(vi) + hero;
+
+  var S = [], nav = [], n = 0;
+  function add(id, label, title, lead, body){n++; S.push(sec(id, n, title, lead, body)); nav.push('<a href="#' + id + '">' + n + ' ' + esc(label) + '</a>');}
+
+  // ---- 开始前 ----
+  add('start', '开始前', '开始前：设置和画布', '先看一遍这几条，再在 LibTV 新建画布，把下面的素材名一个个建成图片节点。',
+    '<div class="grid"><div class="card"><h3>全局设置</h3><ul class="plain">' + (c.settings || []).map(function(x){return '<li>' + esc(x) + '</li>';}).join('') + '</ul></div>' +
+    '<div class="card"><h3>对一遍画布（共 ' + names.length + ' 个素材）</h3><p class="lead" style="margin-bottom:10px">画布上每个图片节点的名字要和这里一模一样，一个字都不能差。改名时点“复制”再粘贴，不要手打；复制出来的节点会叫“某某 - 副本”，要改掉。</p>' + chipsCopy(names) + '</div></div>');
+
+  // ---- 脚本 ----
+  var sc = c.script || {};
+  add('script', '脚本', '看脚本', '这一节只用看，不用复制。音频那一节已经把这些词写进去了。',
+    '<div class="card"><p class="story">' + esc(sc.story || '') + '</p>' + (sc.hook ? '<p class="hook">开头钩子：' + esc(sc.hook) + '</p>' : '') +
+    ((sc.beats || []).length ? '<ol class="beats">' + sc.beats.map(function(b){return '<li>' + esc(b) + '</li>';}).join('') + '</ol>' : '') + '</div>' +
+    '<div class="card"><h3>' + esc(sc.lines_label || '脚本') + '</h3><div class="lines">' + renderLines(sc.lines, c.type === 'interview') + '</div>' + notes(sc.notes) + '</div>');
+
+  // ---- 素材 ----
+  var G = [['人物', 'people', '做人物', '先做主角。定妆图满意了再出三视图，后面所有镜头都靠它。'],
+           ['场景', 'scene', '做场景', '场景不带人，只做反复用到的。'],
+           ['道具', 'props', '做道具', '只做反复出现、而且是主角的东西。']];
+  G.forEach(function(g, gi){
+    var list = assets.filter(function(a){return a.group === g[0];});
+    if(!list.length){add(g[1], g[0], g[2], '', empty('这一片没有' + g[0] + '要单独生成，跳过这一节。')); return;}
+    add(g[1], g[0], g[2], g[3] + ' 每张卡片：先点名字旁的“复制”给节点改名，再复制提示词去生图。',
+      '<div class="grid">' + list.map(function(a){
+        return '<div class="card asset"><div class="top"><span class="tag g' + (gi + 1) + '">' + esc(g[0]) + '</span>' +
+          '<span class="nm">' + esc(a.name) + '</span><span class="chip" style="padding-left:4px"><button class="nmcp" data-n="' + esc(a.name) + '">复制名字</button></span>' +
+          (a.use ? '<span class="use">' + esc(a.use) + '</span>' : '') + '</div>' +
+          '<p class="ref">' + esc(a.title) + (a.ref && a.ref.length ? '　垫图：' + a.ref.map(function(r){return '<code>' + esc(r) + '</code>';}).join(' ') : '') + '</p>' +
+          blk(a.prompt, a.template ? '' : it) + notes(a.notes) + '</div>';
+      }).join('') + '</div>');
+  });
+
+  // ---- 音频 ----
+  add('audio', '音频', '生成音频（配音 + 配乐一条出）', '整段复制到一个音频节点里，音色、配音和背景音乐一次生成完。镜头的长短按这条音频来截。',
+    audio.length ? audio.map(function(x){return '<div class="card audio"><h3>' + esc(x.title) + '</h3>' + blk(x.prompt) + notes(x.notes) + '</div>';}).join('') : empty('还没有写音频。'));
+
+  // ---- 分镜 ----
+  add('shots', '分镜', '生成分镜视频', '每一镜：新建一个视频节点 → 选“参考图生视频” → 接上卡片里列出的 @素材 → 复制提示词粘贴 → 按卡片上的秒数生成。',
+    (shots.length ? '' : empty('还没有写分镜。')) + '<div class="shots">' + shots.map(function(s){
+      var vo = s.voiceover ? '<div class="vo"><b>口播</b>' + esc(s.voiceover) + '</div>' : '';
+      (s.lines || []).forEach(function(l){if(String(l).replace(/[—\s-]/g,'')) vo += '<div class="vo"><b>台词</b>' + esc(l) + '</div>';});
+      var used = ats(s.prompt);
+      return '<div class="shot"><div class="side"><div class="big">' + (s.no < 10 ? '0' : '') + s.no + '</div><span class="sec">' + s.seconds + ' 秒</span>' +
+        (s.shot ? '<span class="cam">' + esc(s.shot) + '</span>' : '') + '</div><div><h3>' + esc(s.title) + '</h3>' + vo +
+        (used.length ? chipsRO(used) : '') + blk(s.prompt, vt) + notes(s.notes) + '</div></div>';
+    }).join('') + '</div>');
+
+  // ---- 收尾 ----
+  var cv = fin.cover;
+  add('finish', '收尾', '拼起来、做封面', '',
+    '<div class="grid"><div class="card"><h3>怎么接</h3><ul class="plain">' + (fin.steps || []).map(function(x){return '<li>' + esc(x) + '</li>';}).join('') + '</ul></div>' +
+    '<div class="card"><h3>出片前检查</h3><ul class="plain">' + (fin.checks || []).map(function(x){return '<li>' + esc(x) + '</li>';}).join('') + '</ul></div></div>' +
+    (cv ? '<div class="card" style="margin-top:14px"><h3>' + esc(cv.title || '封面') + '</h3>' + (ats(cv.prompt).length ? chipsRO(ats(cv.prompt)) : '') + '<div style="height:8px"></div>' + blk(cv.prompt, it) + notes(cv.notes) + '</div>' : ''));
+
+  S.push('<div class="next"><h3>做完这一页，下一步</h3><ol><li>按镜号把视频排好，音频铺在最下面。</li><li>对照“出片前检查”看一遍，哪一镜不对就回到那张卡片重新生成。</li><li>封面出好后，和成片一起发布。</li></ol></div>');
+  document.getElementById('main').innerHTML = S.join('');
+  document.getElementById('nav').innerHTML = nav.join('') + '<span class="prog">已复制 <b id="pc">0</b> / ' + K + '<span class="bar"><i id="pb"></i></span></span>';
+
+  // ---- 复制和进度 ----
+  key = 'kit-done-' + c.title + (vi > 0 ? '-v' + (vi + 1) : ''); done = {};
+  try{done = JSON.parse(localStorage.getItem(key) || '{}');}catch(e){}
+  refresh();
+}
+function refresh(){
+  var k = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('.blk'), function(b){if(done[b.getAttribute('data-k')]){b.classList.add('done'); k++;}});
+  document.getElementById('pc').textContent = k; document.getElementById('pb').style.width = (K ? 100 * k / K : 0) + '%';
+}
+var timer;
+function tip(t){var toast = document.getElementById('toast'); toast.textContent = t; toast.classList.add('on'); clearTimeout(timer); timer = setTimeout(function(){toast.classList.remove('on');}, 1100);}
+if(DATA){
+  render(CUR);
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if(t.classList.contains('vbtn')){render(+t.getAttribute('data-v')); window.scrollTo(0, 0); return;}
+    if(t.classList.contains('cp')){
+      var b = t.parentNode; copyText(b.querySelector('.t').textContent);
+      done[b.getAttribute('data-k')] = 1; try{localStorage.setItem(key, JSON.stringify(done));}catch(e){}
+      refresh(); tip('已复制，去 LibTV 粘贴');
+    } else if(t.classList.contains('nmcp')){
+      copyText(t.getAttribute('data-n')); t.parentNode.classList.add('done'); tip('已复制名字，粘贴给节点改名');
+    }
+  });
+}
+
+function copyText(t){
+  if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(function(){fallback(t);});
+  fallback(t);
+}
+function fallback(t){
+  var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0';
+  document.body.appendChild(a); a.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(a);
+}
+</script>
+</body>
+</html>
