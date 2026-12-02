@@ -1,0 +1,66 @@
+/* 自己的案例：展示 / 拆解 / 制作步骤 */
+/* ① 展示 */
+.cs13{display:grid;grid-template-columns:1fr 360px;gap:28px;height:100%;align-items:start}
+.cs13 .scr{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.55);max-height:100%}
+.cs13 video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.cs13 .pl,.ct13 .pl{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;border:0;background:rgba(255,194,0,.92);cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:opacity .25s,transform .2s}
+.cs13 .pl i,.ct13 .pl i{position:absolute;left:36px;top:28px;border-left:30px solid #1a1408;border-top:18px solid transparent;border-bottom:18px solid transparent}
+.cs13 .pl:hover,.ct13 .pl:hover{transform:scale(1.06)}
+.cs13.playing .pl,.ct13 .md.playing .pl{opacity:0;pointer-events:none}
+.cs13 .bar{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,.14);cursor:pointer}
+.cs13 .bar i{display:block;height:100%;width:0;background:var(--acc)}
+.cs13 .side{display:flex;flex-direction:column;gap:16px;min-height:0}
+.cs13 .meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.cs13 .meta div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px}
+.cs13 .meta b{display:block;font-family:var(--num);font-size:30px;line-height:1;color:var(--acc);font-weight:400}
+.cs13 .meta span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.cs13 .shots{display:flex;flex-direction:column;gap:8px}
+.cs13 .sh{display:flex;align-items:center;gap:12px;padding:6px;border-radius:10px;border:1px solid transparent;background:rgba(255,255,255,.03);color:inherit;cursor:pointer;text-align:left;font:inherit;transition:background .2s,border-color .2s}
+.cs13 .sh:hover{background:rgba(255,255,255,.07)}
+.cs13 .sh.cur{border-color:var(--acc);background:var(--acc-soft)}
+.cs13 .sh img{width:112px;height:63px;object-fit:cover;border-radius:6px;flex:none}
+.cs13 .sh span{flex:1;min-width:0}
+.cs13 .sh b{display:block;font-size:18px;font-weight:700}
+.cs13 .sh.cur b{color:var(--acc)}
+.cs13 .sh em{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs13 .sh>i{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--dim);padding-right:6px}
+
+/* ② 拆解 */
+.cb13{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 24px;height:100%;align-content:start}
+.cb13 .cd{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden}
+.cb13 .im{position:relative;height:170px;overflow:hidden}
+.cb13 .im img{width:100%;height:100%;object-fit:cover}
+.cb13 .im b{position:absolute;left:12px;top:10px;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#1a1408;font-family:var(--num);font-weight:400;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.cb13 .tx{padding:14px 18px 16px}
+.cb13 .t{font-size:23px;font-weight:800;line-height:1.3}
+.cb13 .t em{font-style:normal;color:var(--acc)}
+.cb13 .d{font-size:16px;color:var(--mute);margin-top:6px;line-height:1.5}
+
+/* ③ 制作步骤 */
+.ct13{display:flex;flex-direction:column;gap:18px;height:100%}
+.nv13{display:flex;gap:10px}
+.nv13 div{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(255,255,255,.05);color:var(--dim);font-size:18px;font-weight:600}
+.nv13 b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-family:var(--num);font-weight:400;font-size:17px}
+.nv13 .past{color:var(--mute)}
+.nv13 .cur{background:var(--acc);color:#1a1408}
+.nv13 .cur b{background:#1a1408;color:var(--acc)}
+.ct13 .bd{flex:1;min-height:0;display:grid;grid-template-columns:.92fr 1.08fr;gap:26px}
+.ct13 .md{margin:0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.ct13 .md img,.ct13 .md video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 16px 44px rgba(0,0,0,.5);background:#000}
+.ct13 .md.vid{position:relative}
+.ct13 .md.vid video{cursor:pointer}
+.ct13 .md.vid .pl{top:calc(50% - 22px)}
+.ct13 figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;color:var(--mute)}
+.ct13 .dl{flex:none;font-size:15px;color:var(--acc);text-decoration:none;border:1px solid rgba(255,194,0,.5);border-radius:999px;padding:6px 14px}
+.ct13 .dl:hover{background:var(--acc-soft)}
+.ct13 .pc{min-height:0;display:flex;flex-direction:column;background:#f3ecdd;color:#2a2117;border-radius:14px;box-shadow:0 16px 44px rgba(0,0,0,.45);overflow:hidden}
+.ct13 .hd13{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px dashed rgba(42,33,23,.25)}
+.ct13 .hd13 b{font-size:20px;font-weight:800}
+.ct13 .cp{border:0;border-radius:999px;background:#1a1408;color:var(--acc);font:700 16px/1 inherit;padding:10px 18px;cursor:pointer}
+.ct13 .cp.ok{background:#2f7a45;color:#fff}
+.ct13 .bl,.ct13 .qs{flex:1;min-height:0;overflow:auto;padding:12px 20px 16px}
+.ct13 .ln{display:flex;gap:12px;padding:5px 0;font-size:15.5px;line-height:1.5;border-bottom:1px solid rgba(42,33,23,.08)}
+.ct13 .ln:last-child{border-bottom:0}
+.ct13 .ln i,.ct13 .q i{flex:none;font-style:normal;font-weight:800;font-size:14px;color:#8a5a00;background:rgba(255,194,0,.35);border-radius:6px;padding:2px 8px;height:fit-content;margin-top:2px;white-space:nowrap}
+.ct13 .q{display:flex;gap:14px;align-items:flex-start;padding:6px 0;font-size:18px;line-height:1.45;border-bottom:1px solid rgba(42,33,23,.08)}
+.ct13 .q i{font-size:16px;padding:3px 10px;margin-top:3px}
