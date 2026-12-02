@@ -160,6 +160,11 @@
 
   /* ---------- 学法统一版式：左边演示，右边编号步骤（全部列出，当前这一步亮） ---------- */
   function mlay(el, steps, o = {}) {
+    if (o.compact) {   /* v13d：精简版——演示居中，下面只一句当前步骤 */
+      el.innerHTML = `<div class="ml cmp"><div class="mld">${o.badge ? `<div class="badge6">${o.badge}</div>` : ''}</div><div class="mlcap"></div>${o.so ? `<div class="mlx"><small>${o.soLabel || '所以'}</small>${o.so}</div>` : ''}</div>`;
+      const cap = $(el, '.mlcap'), x = $(el, '.mlx'), d = $(el, '.mld');
+      return { d, set(k) { cap.textContent = steps[k] || ''; if (x) x.classList.toggle('on', k >= steps.length - 1); } };
+    }
     el.innerHTML = `<div class="ml"><div class="mld">${o.badge ? `<div class="badge6">${o.badge}</div>` : ''}</div><div class="mls"><div class="mlh">${o.head || '一步一步看'}</div>
       <ol>${steps.map((s, i) => `<li><b>${i + 1}</b><span>${s}</span></li>`).join('')}</ol>${o.so ? `<div class="mlx"><small>${o.soLabel || '所以'}</small>${o.so}</div>` : ''}</div></div>`;
     const lis = $$(el, '.mls li'), x = $(el, '.mlx'), d = $(el, '.mld');

@@ -10,7 +10,7 @@
 
   /* ① 案例展示：左边大屏放成片（有声音），右边按镜头列出来，点一下跳过去 */
   V.cshow = (el, o) => {
-    el.innerHTML = `<div class="cs13"><div class="scr"><video src="${encodeURI(o.video)}" playsinline preload="auto" poster="${encodeURI(o.poster || '')}"></video>
+    el.innerHTML = `<div class="cs13${o.vertical ? ' vt' : ''}${o.shots.length > 5 ? ' many' : ''}"><div class="scr"><video src="${encodeURI(o.video)}" playsinline preload="auto" poster="${encodeURI(o.poster || '')}"></video>
         <button class="pl" title="播放 / 暂停"><i></i></button><div class="bar"><i></i></div></div>
       <div class="side"><div class="meta">${(o.meta || []).map(m => `<div><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')}</div>
         <div class="shots">${o.shots.map((s, i) => `<button class="sh" data-t="${s.t}"><img src="${encodeURI(s.img)}"><span><b>${String(i + 1).padStart(2, '0')} · ${esc(s.name)}</b><em>${esc(s.line || '')}</em></span><i>${fmt(s.t)}</i></button>`).join('')}</div></div></div>`;

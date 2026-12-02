@@ -1,0 +1,23 @@
+/* 三年演进 */
+.e13{display:grid;grid-template-columns:420px 1fr;gap:44px;height:100%}
+.e13 video{width:420px;height:100%;object-fit:contain;border-radius:14px;background:#000}
+.e13l{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.e13r{display:flex;align-items:center;gap:22px;padding:12px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer;opacity:.55;transition:.35s}
+.e13r i{flex:none;width:150px;height:96px;border-radius:8px;background-size:cover;background-position:center}
+.e13r b{flex:none;font-family:var(--num);font-weight:400;font-size:30px;color:#1a1208;background:var(--mute);border-radius:999px;padding:4px 18px}
+.e13r span{font-size:28px;font-weight:700;line-height:1.35}
+.e13r.on{opacity:1;border-color:rgba(255,194,0,.6);background:var(--panel2)}
+.e13r.on b{background:var(--acc)}
+/* 逐字稿 */
+#nt-btn{position:fixed;left:14px;bottom:14px;z-index:60;font:inherit;font-size:15px;font-weight:800;color:#1a1208;background:var(--acc);border:0;border-radius:999px;padding:8px 18px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:.85}
+#nt-btn:hover{opacity:1}
+#app.show-notes~#nt-btn,html.no-notes #nt-btn{display:none}
+html.no-notes #notes{display:none!important}
+#app.show-notes #main{right:470px}
+#notes{width:470px;padding:20px 24px}
+.nt-h{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:19px;color:var(--acc);margin-bottom:14px;position:sticky;top:-20px;background:var(--panel);padding:6px 0;z-index:1}
+.nt-x{font:inherit;font-size:14px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
+#notes-body{font-size:19px;line-height:1.75;color:var(--ink);white-space:normal}
+#notes-body p{margin:0 0 10px}
+.nt-t{font-style:normal;font-size:14px;font-weight:800;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+.nt-t.say{background:var(--acc);color:#1a1208}.nt-t.go{background:#5b8def;color:#fff}.nt-t.do{background:#ff8a80;color:#1a1208}.nt-t.src{background:var(--panel2);color:var(--mute);border:1px solid var(--line)}

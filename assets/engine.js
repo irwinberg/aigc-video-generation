@@ -40,6 +40,8 @@
   function render(i, s) {
     if (i < 0 || i >= PAGES.length) return;
     if (inst && inst.destroy) inst.destroy();
+    /* 离开这一页：停掉这一页所有视频的下载和播放，下一页的视频才能马上加载 */
+    stage.querySelectorAll('video,audio').forEach(v => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} });
     cur = i;
     const p = PAGES[i], part = PARTS.find(x => x.id === p.part);
     app.classList.toggle('full', !!p.full);
@@ -79,7 +81,7 @@
     const k = e.key;
     if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); next(); }
     else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
-    else if (k === 'n' || k === 'N') { app.classList.toggle('show-notes'); fit(); }
+    /* 逐字稿开关改成 P，在 notes13.js 里 */
     else if (k === 't' || k === 'T') { app.classList.toggle('hide-toc'); fit(); }
     else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
     else if (k === 'Home') render(0, 0); else if (k === 'End') render(PAGES.length - 1, 0);

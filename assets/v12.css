@@ -11,7 +11,7 @@
 /* 05 左边的规则：真的记事本纸（Codex 生成）+ 手写字，蓝色圆珠笔字、红色标题 */
 .k13sd:first-child .k13in{overflow:visible;align-items:flex-start}
 .k13nt{position:relative;isolation:isolate;width:244px;aspect-ratio:700/989;background:none !important;box-shadow:none !important;border-radius:0;padding:56px 14px 0 60px;transform:rotate(-3deg);font-family:var(--hand);color:#22306a;font-size:27px;font-weight:400;line-height:1.62}
-.k13nt::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/notepad.png) center/100% 100% no-repeat;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+.k13nt::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/notepad.webp) center/100% 100% no-repeat;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
 .k13rt{font-family:var(--hand);font-size:19px;letter-spacing:.12em;color:#b8382c;margin-bottom:2px}
 .k13rr{color:#b8382c;font-weight:400}
 .k13in:has(.k13riv){-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 9%,#000 28%,#000 72%,transparent 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,transparent 9%,#000 28%,#000 72%,transparent 91%,transparent 100%)}

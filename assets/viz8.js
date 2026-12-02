@@ -66,7 +66,7 @@
 
   /* 一句话页 v10：黑底，上下各露一点胶片，中间宋体大字，手绘箭头 */
   V.state2 = (el, o) => {
-    el.innerHTML = `<div class="st10 ${o.big ? 'big' : ''}"><div class="bt"><img src="assets/img/film_top.png"></div><div class="bb"><img src="assets/img/film_top.png"></div>
+    el.innerHTML = `<div class="st10 ${o.big ? 'big' : ''}"><div class="bt"><img src="assets/img/film_top.webp"></div><div class="bb"><img src="assets/img/film_top.webp"></div>
       <div class="tx"><div class="k">${o.k || '这一部分，记住一句话'}</div>${o.lines.map(l => `<div class="ln">${l.replace('→', HAND)}</div>`).join('')}</div></div>`;
     return { steps: 0, show() {} };
   };
@@ -126,7 +126,7 @@
 
   /* 工具怎么选 v10：胡桃木架子 + 官方 logo，按组一组组摆上去，名字刻在木板上 */
   V.shelf2 = (el, o) => {
-    el.innerHTML = `<div class="sh10">${o.rows.map((row) => `<div class="row"><img class="plk" src="assets/img/shelf.png"><div class="its">${row.map((it, i) => `<div class="it r ${it.main ? 'main' : ''}" data-k="${it.g}" style="--ry:${[-7, 5, -3, 6, -5][i % 5]}deg"><div class="ic"><img src="assets/img/logos/${it.k}.png"><i class="gl"></i></div><i class="cs"></i><div class="nm">${it.name}</div></div>`).join('')}</div></div>`).join('')}
+    el.innerHTML = `<div class="sh10">${o.rows.map((row) => `<div class="row"><img class="plk" src="assets/img/shelf.webp"><div class="its">${row.map((it, i) => `<div class="it r ${it.main ? 'main' : ''}" data-k="${it.g}" style="--ry:${[-7, 5, -3, 6, -5][i % 5]}deg"><div class="ic"><img src="assets/img/logos/${it.k}.png"><i class="gl"></i></div><i class="cs"></i><div class="nm">${it.name}</div></div>`).join('')}</div></div>`).join('')}
       <div class="lg">${o.groups.map((g, i) => `<div class="r" data-k="${i + 1}"><b>${g.t}</b><span>${g.d}</span></div>`).join('')}</div></div>`;
     return { steps: o.groups.length, show: rv(el) };
   };

@@ -1,0 +1,1 @@
+window.NOTES_EDIT = {};

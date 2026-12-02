@@ -86,7 +86,7 @@
 
   /* 一句话页：上下两段胶卷（透明底图），中间宋体大字，"→" 换成细长箭头 */
   V.state = (el, o) => {
-    el.innerHTML = `<div class="st9 ${o.big ? 'big' : ''}"><img class="ft" src="assets/img/film_top.png"><img class="fb" src="assets/img/film_bot.png">
+    el.innerHTML = `<div class="st9 ${o.big ? 'big' : ''}"><img class="ft" src="assets/img/film_top.webp"><img class="fb" src="assets/img/film_bot.webp">
       <div class="tx"><div class="k">${o.k || '这一部分，记住一句话'}</div>${o.lines.map(l => `<div class="ln">${l.replace('→', ARROW)}</div>`).join('')}</div></div>`;
     return { steps: 0, show() {} };
   };
